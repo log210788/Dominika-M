@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominika M. — Lesson 03: The 10 PM Singapore Call</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: { 50: '#fbf9f5', 100: '#f6f1e7', 200: '#ede3d1', 300: '#dfd0b5' },
+            autumn: { 100: '#f7e9db', 400: '#d38c57', 500: '#be6f38', 600: '#a3582b', 700: '#854524' },
+            sage: { 50: '#f4f7f5', 100: '#e4ece7', 500: '#5b826f', 600: '#476858', 700: '#3a5448' },
+            slatewarm: { 700: '#3d4441', 800: '#2b312e', 900: '#1e2321' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fbf9f5; color: #1e2321; }
+    .card-shadow { box-shadow: 0 8px 30px rgba(30, 35, 33, 0.06); }
+    .tab-active { background-color: #1e2321; color: #fbf9f5; }
+    .tab-inactive { background-color: #ede3d1; color: #3d4441; }
+    .tab-inactive:hover { background-color: #dfd0b5; }
+    @keyframes pulse-border {
+      0%, 100% { border-color: #be6f38; }
+      50% { border-color: #e2b086; }
+    }
+    .timer-urgent { animation: pulse-border 0.8s infinite; color: #a3582b; }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- Top HUD Bar -->
+  <header class="sticky top-0 z-30 bg-parchment-50/95 backdrop-blur border-b border-parchment-200 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slatewarm-900 text-parchment-50 flex items-center justify-center font-serif text-xl font-bold">
+          D
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold leading-tight text-slatewarm-900">
+            The 10 PM Singapore Call <span class="text-autumn-600 text-base font-sans font-semibold ml-1">Lesson 03</span>
+          </h1>
+          <p class="text-xs text-slatewarm-700">Executive Dilemmas &bull; Precision Taboo &bull; Zero-Filler Fluency</p>
+        </div>
+      </div>
+
+      <!-- Live Score & Filler Tracker -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-sage-100 border border-sage-500/30 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage-700">Score</span>
+          <span id="score-val" class="font-mono font-bold text-lg text-sage-700">$0</span>
+          <button onclick="addScore(100)" class="ml-1 px-2 py-0.5 text-xs font-bold bg-sage-600 text-white rounded-lg hover:bg-sage-700 transition">+$100</button>
+          <button onclick="addScore(250)" class="px-2 py-0.5 text-xs font-bold bg-sage-700 text-white rounded-lg hover:bg-slatewarm-900 transition">+$250</button>
+        </div>
+
+        <div class="bg-autumn-100 border border-autumn-400/40 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-autumn-700">Um / Ah</span>
+          <span id="filler-val" class="font-mono font-bold text-lg text-autumn-700">0</span>
+          <button onclick="addFiller()" class="ml-1 px-2.5 py-0.5 text-xs font-bold bg-autumn-600 text-white rounded-lg hover:bg-autumn-700 transition">+1</button>
+          <button onclick="resetFiller()" title="Reset filler count" class="px-1.5 py-0.5 text-xs text-autumn-700 hover:bg-autumn-200 rounded">↺</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto mt-3 flex flex-wrap gap-2">
+      <button onclick="switchTab('polish')" id="tab-polish" class="tab-active px-4 py-2 rounded-xl text-sm font-semibold transition">1. 60s Polish (5)</button>
+      <button onclick="switchTab('dilemma')" id="tab-dilemma" class="tab-inactive px-4 py-2 rounded-xl text-sm font-semibold transition">2. Dilemma Deck (8)</button>
+      <button onclick="switchTab('taboo')" id="tab-taboo" class="tab-inactive px-4 py-2 rounded-xl text-sm font-semibold transition">3. Precision Taboo (8)</button>
+      <button onclick="switchTab('pitch')" id="tab-pitch" class="tab-inactive px-4 py-2 rounded-xl text-sm font-semibold transition">4. 2027 Pitch (30s×3)</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6">
+
+    <!-- TAB 1: 60s POLISH -->
+    <section id="panel-polish" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-parchment-100 p-4 rounded-2xl border border-parchment-200">
+        <div>
+          <h2 class="font-serif text-2xl font-bold">Rapid Diagnostic Opener (Nov 21 Quotes)</h2>
+          <p class="text-sm text-slatewarm-700">Read the raw quote aloud &rarr; self-correct in real time &rarr; click to reveal the natural upgrade.</p>
+        </div>
+        <button onclick="revealAllPolish()" class="px-4 py-2 rounded-xl bg-slatewarm-900 text-parchment-50 text-sm font-semibold hover:bg-slatewarm-800 transition">Reveal All</button>
+      </div>
+
+      <div id="polish-list" class="grid gap-3"></div>
+    </section>
+
+    <!-- TAB 2: DILEMMA DECK -->
+    <section id="panel-dilemma" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-parchment-100 p-4 rounded-2xl border border-parchment-200">
+        <div>
+          <h2 class="font-serif text-2xl font-bold">The Executive Dilemma Deck</h2>
+          <p class="text-sm text-slatewarm-700">Pick a card &bull; Use <strong>Decision &rarr; Reason &rarr; Next Step</strong> &bull; Pause 1s silently instead of fillers.</p>
+        </div>
+        <!-- Shared Dilemma Timer -->
+        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-parchment-300">
+          <span id="dilemma-timer" class="font-mono text-2xl font-bold w-16 text-center">00:45</span>
+          <button onclick="startTimer('dilemma', 45)" class="px-3 py-1.5 rounded-lg bg-sage-600 text-white text-xs font-bold hover:bg-sage-700">45s</button>
+          <button onclick="startTimer('dilemma', 30)" class="px-3 py-1.5 rounded-lg bg-autumn-600 text-white text-xs font-bold hover:bg-autumn-700">30s</button>
+          <button onclick="stopTimer('dilemma')" class="px-2.5 py-1.5 rounded-lg bg-parchment-200 text-slatewarm-800 text-xs font-bold hover:bg-parchment-300">Stop</button>
+        </div>
+      </div>
+
+      <!-- Card Grid Selector -->
+      <div id="dilemma-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <!-- Active Dilemma Stage -->
+      <div id="dilemma-stage" class="hidden bg-white rounded-2xl border-2 border-parchment-300 p-6 card-shadow space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="dilemma-tag" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sage-100 text-sage-700"></span>
+          <button onclick="toggleTwist()" id="twist-btn" class="px-3.5 py-1.5 rounded-xl bg-autumn-100 text-autumn-700 text-xs font-bold border border-autumn-400/50 hover:bg-autumn-200 transition">
+            🎲 Reveal Wildcard Twist
+          </button>
+        </div>
+        <h3 id="dilemma-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h3>
+        <p id="dilemma-prompt" class="text-base sm:text-lg text-slatewarm-800 leading-relaxed"></p>
+
+        <div id="dilemma-twist-box" class="hidden bg-autumn-100/70 border-l-4 border-autumn-600 p-4 rounded-r-xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-autumn-700 mb-1">⚡ Wildcard Twist</div>
+          <p id="dilemma-twist" class="text-sm sm:text-base font-medium text-slatewarm-900"></p>
+        </div>
+
+        <div class="pt-2 border-t border-parchment-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slatewarm-700 mb-2">Target Vocabulary (Click to mark used +$100)</div>
+          <div id="dilemma-vocab" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRECISION TABOO -->
+    <section id="panel-taboo" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-parchment-100 p-4 rounded-2xl border border-parchment-200">
+        <div>
+          <h2 class="font-serif text-2xl font-bold">Precision Taboo (No Crutch Words!)</h2>
+          <p class="text-sm text-slatewarm-700">Describe the target in <strong>25 seconds</strong> so Lewis guesses it—without saying any forbidden words.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-parchment-300">
+          <span id="taboo-timer" class="font-mono text-2xl font-bold w-16 text-center">00:25</span>
+          <button onclick="startTimer('taboo', 25)" class="px-3 py-1.5 rounded-lg bg-sage-600 text-white text-xs font-bold hover:bg-sage-700">Start 25s</button>
+          <button onclick="stopTimer('taboo')" class="px-2.5 py-1.5 rounded-lg bg-parchment-200 text-slatewarm-800 text-xs font-bold hover:bg-parchment-300">Stop</button>
+        </div>
+      </div>
+
+      <div class="max-w-xl mx-auto bg-white rounded-3xl border-2 border-parchment-300 p-6 sm:p-8 card-shadow text-center space-y-6">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slatewarm-700">
+          <span id="taboo-counter">Card 1 / 8</span>
+          <span id="taboo-cat" class="px-2.5 py-1 rounded-full bg-parchment-200"></span>
+        </div>
+
+        <h3 id="taboo-word" class="font-serif text-4xl sm:text-5xl font-bold text-slatewarm-900"></h3>
+
+        <div class="bg-autumn-100/60 rounded-2xl p-4 border border-autumn-400/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-autumn-700 mb-2">🚫 Forbidden Words</div>
+          <div id="taboo-forbidden" class="flex flex-wrap justify-center gap-2"></div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button onclick="prevTaboo()" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-slatewarm-800 font-semibold text-sm hover:bg-parchment-300">← Prev</button>
+          <button onclick="tabooWin()" class="px-6 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm hover:bg-sage-700">✓ Guessed! (+$150)</button>
+          <button onclick="nextTaboo()" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-slatewarm-800 font-semibold text-sm hover:bg-parchment-300">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 2027 PITCH -->
+    <section id="panel-pitch" class="hidden space-y-5">
+      <div class="bg-parchment-100 p-5 rounded-2xl border border-parchment-200 space-y-2">
+        <h2 class="font-serif text-2xl font-bold">Final Boss: The 2027 Key Account Manager Pitch</h2>
+        <p class="text-sm sm:text-base text-slatewarm-800">
+          Deliver a crisp <strong>30s &times; 3</strong> executive pitch: what you built since April, how you're wearing two hats today, and what you'll deliver in 2027 with back-office support.
+          <strong>Goal:</strong> &le; 1 filler slip across all 90 seconds.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div id="phase-1" class="bg-white rounded-2xl border-2 border-parchment-300 p-5 card-shadow space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-sage-700">Phase 1 &bull; 30s</div>
+          <h3 class="font-serif text-2xl font-bold">PAST</h3>
+          <p class="text-sm text-slatewarm-700">Since April: stepping up as a one-man show, keeping Asian &amp; European accounts steady.</p>
+        </div>
+        <div id="phase-2" class="bg-white rounded-2xl border-2 border-parchment-300 p-5 card-shadow space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-autumn-700">Phase 2 &bull; 30s</div>
+          <h3 class="font-serif text-2xl font-bold">PRESENT</h3>
+          <p class="text-sm text-slatewarm-700">Wearing two hats, putting out fires, and building systems so stress doesn't compound.</p>
+        </div>
+        <div id="phase-3" class="bg-white rounded-2xl border-2 border-parchment-300 p-5 card-shadow space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slatewarm-900">Phase 3 &bull; 30s</div>
+          <h3 class="font-serif text-2xl font-bold">FUTURE</h3>
+          <p class="text-sm text-slatewarm-700">2027 Key Account Manager: filling back-office support &amp; scaling strategic growth.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-parchment-300 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <span id="pitch-timer" class="font-mono text-4xl font-bold">00:30</span>
+          <span id="pitch-phase-label" class="text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-parchment-200 text-slatewarm-800">Ready</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runPitchPhase(1)" class="px-4 py-2 rounded-xl bg-sage-600 text-white text-sm font-bold hover:bg-sage-700">Start Past (30s)</button>
+          <button onclick="runPitchPhase(2)" class="px-4 py-2 rounded-xl bg-autumn-600 text-white text-sm font-bold hover:bg-autumn-700">Start Present (30s)</button>
+          <button onclick="runPitchPhase(3)" class="px-4 py-2 rounded-xl bg-slatewarm-900 text-white text-sm font-bold hover:bg-slatewarm-800">Start Future (30s)</button>
+          <button onclick="stopTimer('pitch')" class="px-3 py-2 rounded-xl bg-parchment-200 text-slatewarm-800 text-sm font-bold">Stop</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let score = 0;
+    let fillers = 0;
+    const timers = {};
+
+    function addScore(amt) {
+      score += amt;
+      document.getElementById('score-val').textContent = '$' + score;
+    }
+    function addFiller() {
+      fillers += 1;
+      document.getElementById('filler-val').textContent = fillers;
+    }
+    function resetFiller() {
+      fillers = 0;
+      document.getElementById('filler-val').textContent = 0;
+    }
+
+    function switchTab(name) {
+      ['polish', 'dilemma', 'taboo', 'pitch'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+        const btn = document.getElementById('tab-' + t);
+        btn.className = (t === name ? 'tab-active' : 'tab-inactive') + ' px-4 py-2 rounded-xl text-sm font-semibold transition';
+      });
+    }
+
+    function startTimer(key, seconds) {
+      stopTimer(key);
+      let remaining = seconds;
+      const el = document.getElementById(key + '-timer');
+      el.classList.remove('timer-urgent');
+      const render = () => {
+        const s = String(remaining).padStart(2, '0');
+        el.textContent = '00:' + s;
+        if (remaining <= 5 && remaining > 0) el.classList.add('timer-urgent');
+        if (remaining === 0) {
+          el.classList.remove('timer-urgent');
+          el.textContent = 'TIME!';
+          stopTimer(key);
+        }
+      };
+      render();
+      timers[key] = setInterval(() => {
+        remaining -= 1;
+        render();
+      }, 1000);
+    }
+
+    function stopTimer(key) {
+      if (timers[key]) {
+        clearInterval(timers[key]);
+        delete timers[key];
+      }
+    }
+
+    // TAB 1 DATA: 60s Polish
+    const polishItems = [
+      { raw: '"staring on the screen"', fix: '"staring at the screen"', note: 'Preposition: stare AT a screen' },
+      { raw: '"solving the fires all the time"', fix: '"putting out fires all the time"', note: 'Business idiom: put out fires' },
+      { raw: '"going to the doctors"', fix: '"seeing the doctor / going to the doctor\'s"', note: 'Natural phrasing (no plural s)' },
+      { raw: '"24/7 together, seven days"', fix: '"24/7 (twenty-four seven)"', note: '24/7 already includes 7 days' },
+      { raw: '"back on maternal leave"', fix: '"back from maternity leave"', note: 'Preposition + noun: back from maternity leave' }
+    ];
+
+    function renderPolish() {
+      const container = document.getElementById('polish-list');
+      container.innerHTML = polishItems.map((item, i) => `
+        <div onclick="document.getElementById('p-fix-${i}').classList.toggle('hidden')" class="cursor-pointer bg-white rounded-2xl border border-parchment-300 p-4 card-shadow hover:border-sage-500 transition flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-autumn-600 uppercase mr-2">#${i+1}</span>
+            <span class="text-base sm:text-lg font-medium text-slatewarm-800">${item.raw}</span>
+          </div>
+          <div id="p-fix-${i}" class="hidden text-right">
+            <div class="text-base sm:text-lg font-bold text-sage-700">&rarr; ${item.fix}</div>
+            <div class="text-xs text-slatewarm-700">${item.note}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function revealAllPolish() {
+      polishItems.forEach((_, i) => document.getElementById('p-fix-' + i).classList.remove('hidden'));
+    }
+
+    // TAB 2 DATA: Dilemma Deck
+    const dilemmas = [
+      {
+        tag: 'Work & Boundaries',
+        title: 'The 10 PM Singapore Call',
+        prompt: 'Your boss calls at 10 PM from Singapore with an urgent Asian-client supply issue, right as you\'re winding down. How do you handle the call tonight and set boundaries for tomorrow?',
+        twist: 'You must delegate part of the follow-up to back-office support first thing in the morning.',
+        vocab: ['putting out fires', 'wear two hats', 'mitigate']
+      },
+      {
+        tag: 'Semiconductors & Finance',
+        title: 'The Insolvent Buyer',
+        prompt: 'A long-term semiconductor client wants to double their order, but finance warns they might be insolvent. What is your decision?',
+        twist: 'A C-level executive joins the call in 2 minutes—give the 30-second executive brief.',
+        vocab: ['lines of credit', 'insolvent', 'peace of mind']
+      },
+      {
+        tag: 'Leadership & Hiring',
+        title: 'The Back-Office Hire',
+        prompt: 'You\'ve been a one-man show since April. You finally have budget to fill one position on your team. Who do you hire first and what do you hand off?',
+        twist: 'Another department tries to claim half of that new hire\'s time.',
+        vocab: ['one-man show', 'fill the position', 'scope of work']
+      },
+      {
+        tag: 'Health & Recovery',
+        title: 'The Long-Term Recovery Rule',
+        prompt: 'Stress has been compounding and you\'ve been putting off check-ups. Design a realistic 1-hour-a-week recovery rule that fits your life (like your gym-during-swimming-class system!).',
+        twist: 'An Asian client (+8h) requests a recurring meeting during your protected gym hour.',
+        vocab: ['run down', 'compounding', 'at your own leisure']
+      },
+      {
+        tag: 'Fun & Travel',
+        title: 'The Secret Speakeasy in Barcelona',
+        prompt: 'You have 48 hours in Barcelona or Porto with zero work emails. Plan the ultimate evening: food, drinks, and atmosphere.',
+        twist: 'You spot a C-level client at the bar—do you say hello or protect your escapism?',
+        vocab: ['escapism', 'speakeasy', 'grabs me']
+      },
+      {
+        tag: 'Fun & TV',
+        title: 'Stars Hollow Town Meeting',
+        prompt: 'Pitch Olomouc to Lorelai Gilmore as a sister city to Stars Hollow. Why should she visit?',
+        twist: 'You have 30 seconds before she gets distracted by coffee!',
+        vocab: ['bustling', 'Holy Trinity Column', 'at your own leisure']
+      },
+      {
+        tag: 'Fun & Cinema',
+        title: 'The Bad-Movie Roast',
+        prompt: 'Recommend one great TV series you love—AND roast one terrible movie you watched recently using sharp critic vocabulary.',
+        twist: 'Compare the bad movie to a cheesy corporate presentation.',
+        vocab: ['TV series', 'cheesy', 'bad pacing', 'disjointed']
+      },
+      {
+        tag: 'Fun & Food',
+        title: 'The 1-Minute Olomouc Menu',
+        prompt: 'A foodie friend visits Czechia for the first time. Pair one Czech classic (and Pilsner Urquell) with your favorite curry or Cacio e Pepe night.',
+        twist: 'Your friend doesn\'t drink beer—pitch them a gin & tonic instead!',
+        vocab: ['brewed', 'juniper berries', 'aromatic', 'turmeric']
+      }
+    ];
+
+    function renderDilemmaGrid() {
+      const grid = document.getElementById('dilemma-grid');
+      grid.innerHTML = dilemmas.map((d, i) => `
+        <button onclick="selectDilemma(${i})" id="d-btn-${i}" class="text-left p-4 rounded-2xl bg-white border-2 border-parchment-200 hover:border-sage-500 transition card-shadow">
+          <div class="text-xs font-bold uppercase tracking-wider text-autumn-600 mb-1">Card 0${i+1}</div>
+          <div class="font-serif text-lg font-bold text-slatewarm-900 leading-snug">${d.title}</div>
+          <div class="text-xs text-slatewarm-700 mt-1">${d.tag}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectDilemma(idx) {
+      const d = dilemmas[idx];
+      document.getElementById('dilemma-stage').classList.remove('hidden');
+      document.getElementById('dilemma-tag').textContent = d.tag;
+      document.getElementById('dilemma-title').textContent = d.title;
+      document.getElementById('dilemma-prompt').textContent = d.prompt;
+      document.getElementById('dilemma-twist').textContent = d.twist;
+      document.getElementById('dilemma-twist-box').classList.add('hidden');
+      document.getElementById('dilemma-vocab').innerHTML = d.vocab.map(v => `
+        <button onclick="this.classList.toggle('bg-sage-600'); this.classList.toggle('text-white'); addScore(100);" class="px-3 py-1.5 rounded-xl bg-parchment-100 border border-parchment-300 text-xs font-bold text-slatewarm-800 hover:border-sage-500 transition">
+          ${v}
+        </button>
+      `).join('');
+      dilemmas.forEach((_, i) => {
+        document.getElementById('d-btn-' + i).classList.toggle('border-slatewarm-900', i === idx);
+      });
+    }
+    function toggleTwist() {
+      document.getElementById('dilemma-twist-box').classList.toggle('hidden');
+    }
+
+    // TAB 3 DATA: Precision Taboo
+    const tabooCards = [
+      { cat: 'Semiconductors', word: 'Lithography / Wafer', forbidden: ['chip', 'silicon', 'machine'] },
+      { cat: 'Career', word: 'Key Account Manager', forbidden: ['client', 'sales', 'boss'] },
+      { cat: 'Idiom', word: 'Putting Out Fires', forbidden: ['problem', 'urgent', 'solve'] },
+      { cat: 'TV Series', word: 'Gilmore Girls', forbidden: ['Lorelai', 'coffee', 'series'] },
+      { cat: 'Nightlife', word: 'Speakeasy', forbidden: ['bar', 'secret', 'cocktail'] },
+      { cat: 'Czechia', word: 'Pilsner Urquell', forbidden: ['beer', 'Czech', 'brewed'] },
+      { cat: 'Work-Life', word: 'Maternity Leave', forbidden: ['baby', 'work', 'mother'] },
+      { cat: 'Travel', word: 'Bucket List', forbidden: ['die', 'travel', 'dream'] }
+    ];
+    let tabooIdx = 0;
+
+    function renderTaboo() {
+      const c = tabooCards[tabooIdx];
+      document.getElementById('taboo-counter').textContent = `Card ${tabooIdx + 1} / ${tabooCards.length}`;
+      document.getElementById('taboo-cat').textContent = c.cat;
+      document.getElementById('taboo-word').textContent = c.word;
+      document.getElementById('taboo-forbidden').innerHTML = c.forbidden.map(f => `
+        <span class="px-3 py-1 rounded-xl bg-white border border-autumn-400/50 text-sm font-bold text-autumn-700">${f}</span>
+      `).join('');
+    }
+    function nextTaboo() { tabooIdx = (tabooIdx + 1) % tabooCards.length; renderTaboo(); }
+    function prevTaboo() { tabooIdx = (tabooIdx - 1 + tabooCards.length) % tabooCards.length; renderTaboo(); }
+    function tabooWin() { addScore(150); stopTimer('taboo'); nextTaboo(); }
+
+    // TAB 4: Pitch Phases
+    function runPitchPhase(num) {
+      const labels = { 1: 'PAST (30s)', 2: 'PRESENT (30s)', 3: 'FUTURE (30s)' };
+      document.getElementById('pitch-phase-label').textContent = labels[num];
+      [1, 2, 3].forEach(n => {
+        document.getElementById('phase-' + n).classList.toggle('border-slatewarm-900', n === num);
+      });
+      startTimer('pitch', 30);
+    }
+
+    renderPolish();
+    renderDilemmaGrid();
+    renderTaboo();
+  </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2000–2010 Music Icebreaker | Dominika M.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: { 50: '#fbf9f5', 100: '#f6f1e7', 200: '#ede3d1', 300: '#dfd0b5' },
+            autumn: { 100: '#f7e9db', 400: '#d38c57', 500: '#be6f38', 600: '#a3582b', 700: '#854524' },
+            sage: { 50: '#f4f7f5', 100: '#e4ece7', 500: '#5b826f', 600: '#476858', 700: '#3a5448' },
+            slatewarm: { 700: '#3d4441', 800: '#2b312e', 900: '#1e2321' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fbf9f5; color: #1e2321; }
+    .card-shadow { box-shadow: 0 10px 35px rgba(30, 35, 33, 0.08); }
+    @keyframes pulse-urgent {
+      0%, 100% { color: #a3582b; transform: scale(1); }
+      50% { color: #be6f38; transform: scale(1.06); }
+    }
+    .timer-urgent { animation: pulse-urgent 0.7s infinite; }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- Top HUD -->
+  <header class="sticky top-0 z-30 bg-parchment-50/95 backdrop-blur border-b border-parchment-200 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slatewarm-900 text-parchment-50 flex items-center justify-center text-xl">
+          🎧
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold leading-tight text-slatewarm-900">
+            2000–2010 Music Icebreaker <span class="text-autumn-600 text-sm font-sans font-bold ml-1">Dominika M.</span>
+          </h1>
+          <p class="text-xs text-slatewarm-700">Describe the song or artist without singing the title &bull; Zero-filler warm-up</p>
+        </div>
+      </div>
+
+      <!-- Score & Filler Tracker -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-sage-100 border border-sage-500/30 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage-700">Guessed</span>
+          <span id="score-val" class="font-mono font-bold text-lg text-sage-700">0</span>
+        </div>
+
+        <div class="bg-autumn-100 border border-autumn-400/40 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-autumn-700">Um / Ah</span>
+          <span id="filler-val" class="font-mono font-bold text-lg text-autumn-700">0</span>
+          <button onclick="addFiller()" class="ml-1 px-2.5 py-0.5 text-xs font-bold bg-autumn-600 text-white rounded-lg hover:bg-autumn-700 transition">+1</button>
+          <button onclick="resetFiller()" title="Reset" class="px-1.5 py-0.5 text-xs text-autumn-700 hover:bg-autumn-200 rounded">↺</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Controls Bar -->
+    <div class="bg-parchment-100 rounded-2xl border border-parchment-200 p-4 flex flex-wrap items-center justify-between gap-3">
+      <!-- Genre Filter -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setFilter('All')" id="f-All" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slatewarm-900 text-parchment-50 transition">All (20)</button>
+        <button onclick="setFilter('Pop & R&B')" id="f-Pop & R&B" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-slatewarm-800 hover:bg-parchment-300 transition">Pop &amp; R&amp;B</button>
+        <button onclick="setFilter('Rock & Alt')" id="f-Rock & Alt" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-slatewarm-800 hover:bg-parchment-300 transition">Rock &amp; Alt</button>
+        <button onclick="setFilter('Hip-Hop & Dance')" id="f-Hip-Hop & Dance" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-slatewarm-800 hover:bg-parchment-300 transition">Hip-Hop &amp; Dance</button>
+      </div>
+
+      <!-- Mode & Timer -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleHardMode()" id="mode-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-autumn-100 text-autumn-700 border border-autumn-400/50 hover:bg-autumn-200 transition">
+          🔥 Forbidden Words: ON
+        </button>
+        <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-parchment-300">
+          <span id="timer-display" class="font-mono text-xl font-bold w-14 text-center">00:30</span>
+          <button onclick="startTimer(30)" class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold hover:bg-sage-700">30s</button>
+          <button onclick="startTimer(20)" class="px-2.5 py-1 rounded-lg bg-autumn-600 text-white text-xs font-bold hover:bg-autumn-700">20s</button>
+          <button onclick="stopTimer()" class="px-2 py-1 rounded-lg bg-parchment-200 text-slatewarm-800 text-xs font-bold">Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Card Stage -->
+    <div class="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-parchment-300 p-6 sm:p-8 card-shadow space-y-6">
+      <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slatewarm-700">
+        <span id="card-counter">Card 1 / 20</span>
+        <div class="flex items-center gap-2">
+          <span id="card-year" class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-700"></span>
+          <span id="card-genre" class="px-2.5 py-1 rounded-full bg-parchment-200 text-slatewarm-800"></span>
+        </div>
+      </div>
+
+      <!-- Song & Artist -->
+      <div class="text-center space-y-2 py-2">
+        <div id="card-type" class="text-xs font-bold uppercase tracking-widest text-autumn-600"></div>
+        <h2 id="card-title" class="font-serif text-4xl sm:text-5xl font-bold text-slatewarm-900 leading-tight"></h2>
+        <p id="card-artist" class="text-lg sm:text-xl font-semibold text-sage-700"></p>
+      </div>
+
+      <!-- Clue Ideas (to help if stuck) -->
+      <div class="bg-parchment-50 rounded-2xl p-4 border border-parchment-200 text-center">
+        <div class="text-xs font-bold uppercase tracking-wider text-slatewarm-700 mb-1">💡 Describe Angles (No Singing!)</div>
+        <p class="text-xs sm:text-sm text-slatewarm-700">Music video &bull; Vibe/genre &bull; Famous lyric (paraphrased!) &bull; Where it was played &bull; Artist's look</p>
+      </div>
+
+      <!-- Forbidden Words -->
+      <div id="forbidden-box" class="bg-autumn-100/60 rounded-2xl p-4 border border-autumn-400/30 text-center">
+        <div class="text-xs font-bold uppercase tracking-wider text-autumn-700 mb-2">🚫 Do NOT Say These Words</div>
+        <div id="card-forbidden" class="flex flex-wrap justify-center gap-2"></div>
+      </div>
+
+      <!-- Quick Icebreaker Follow-up -->
+      <div class="bg-sage-50 rounded-2xl p-4 border border-sage-500/20 flex items-start gap-3">
+        <span class="text-lg">💬</span>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-sage-700">10-Second Icebreaker Bonus</div>
+          <p id="card-followup" class="text-sm text-slatewarm-800 mt-0.5"></p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-slatewarm-800 font-semibold text-sm hover:bg-parchment-300 transition">← Prev</button>
+        <div class="flex items-center gap-2">
+          <button onclick="shuffleDeck()" class="px-4 py-2.5 rounded-xl bg-parchment-100 border border-parchment-300 text-slatewarm-800 font-semibold text-sm hover:bg-parchment-200 transition">🔀 Shuffle</button>
+          <button onclick="markGuessed()" class="px-6 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm hover:bg-sage-700 transition">✓ Lewis Guessed It!</button>
+        </div>
+        <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-slatewarm-800 font-semibold text-sm hover:bg-parchment-300 transition">Next →</button>
+      </div>
+    </div>
+
+    <!-- Quick Vocabulary Bank for Music Descriptions -->
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-parchment-200 p-4 text-center space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-slatewarm-700">Sharp Music Adjectives (Try using 2 today!)</div>
+      <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700">catchy</span>
+        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700">iconic</span>
+        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700">nostalgic</span>
+        <span class="px-3 py-1 rounded-full bg-autumn-100 text-autumn-700">overplayed</span>
+        <span class="px-3 py-1 rounded-full bg-autumn-100 text-autumn-700">cheesy (guilty pleasure!)</span>
+        <span class="px-3 py-1 rounded-full bg-parchment-200 text-slatewarm-800">upbeat</span>
+        <span class="px-3 py-1 rounded-full bg-parchment-200 text-slatewarm-800">anthem</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const allCards = [
+      { type: 'Song + Artist', title: 'Toxic', artist: 'Britney Spears', year: '2003', genre: 'Pop & R&B', forbidden: ['Britney', 'flight attendant', 'poison'], followup: 'Iconic pop masterpiece or cheesy 2000s guilty pleasure?' },
+      { type: 'Song + Artist', title: 'Crazy in Love', artist: 'Beyoncé ft. Jay-Z', year: '2003', genre: 'Pop & R&B', forbidden: ['Beyoncé', 'horns', 'Jay-Z'], followup: 'What song immediately gets everyone onto the dance floor?' },
+      { type: 'Song + Artist', title: 'Lose Yourself', artist: 'Eminem', year: '2002', genre: 'Hip-Hop & Dance', forbidden: ['rap', 'spaghetti', 'movie'], followup: 'Best workout or pre-meeting hype song from the 2000s?' },
+      { type: 'Song + Artist', title: 'Mr. Brightside', artist: 'The Killers', year: '2003', genre: 'Rock & Alt', forbidden: ['Killers', 'jealousy', 'club'], followup: 'Is this overplayed or genuinely timeless?' },
+      { type: 'Song + Artist', title: 'Hips Don\'t Lie', artist: 'Shakira ft. Wyclef Jean', year: '2006', genre: 'Pop & R&B', forbidden: ['Shakira', 'dance', 'Colombia'], followup: 'What 2000s song makes you want to dance immediately?' },
+      { type: 'Song + Artist', title: 'In the End', artist: 'Linkin Park', year: '2000', genre: 'Rock & Alt', forbidden: ['Chester', 'rock', 'matter'], followup: 'Did you have a rock/nu-metal phase in school?' },
+      { type: 'Song + Artist', title: 'Umbrella', artist: 'Rihanna ft. Jay-Z', year: '2007', genre: 'Pop & R&B', forbidden: ['rain', 'Rihanna', 'ella'], followup: 'Which 2000s chorus got stuck in your head for years?' },
+      { type: 'Song + Artist', title: 'Hey Ya!', artist: 'OutKast', year: '2003', genre: 'Hip-Hop & Dance', forbidden: ['Polaroid', 'shake', 'green'], followup: 'Favorite upbeat song with secretly sad lyrics?' },
+      { type: 'Song + Artist', title: 'Viva La Vida', artist: 'Coldplay', year: '2008', genre: 'Rock & Alt', forbidden: ['king', 'Coldplay', 'French'], followup: 'Best stadium/concert anthem of the 2000s?' },
+      { type: 'Song + Artist', title: 'Poker Face', artist: 'Lady Gaga', year: '2008', genre: 'Pop & R&B', forbidden: ['Gaga', 'cards', 'casino'], followup: 'How good is your actual poker face in client negotiations?' },
+      { type: 'Song + Artist', title: 'Rehab', artist: 'Amy Winehouse', year: '2006', genre: 'Pop & R&B', forbidden: ['Amy', 'no', 'hair'], followup: 'Which 2000s voice is completely unforgettable?' },
+      { type: 'Song + Artist', title: 'Sk8er Boi', artist: 'Avril Lavigne', year: '2002', genre: 'Rock & Alt', forbidden: ['skateboard', 'punk', 'ballet'], followup: 'What was your biggest 2000s fashion or music trend?' },
+      { type: 'Song + Artist', title: 'SexyBack', artist: 'Justin Timberlake', year: '2006', genre: 'Pop & R&B', forbidden: ['Justin', 'boyband', 'Timbaland'], followup: 'Best 2000s solo comeback after leaving a band?' },
+      { type: 'Song + Artist', title: 'Stronger', artist: 'Kanye West', year: '2007', genre: 'Hip-Hop & Dance', forbidden: ['Daft Punk', 'glasses', 'faster'], followup: 'What song gives you instant energy when you\'re tired?' },
+      { type: 'Song + Artist', title: 'Bring Me to Life', artist: 'Evanescence', year: '2003', genre: 'Rock & Alt', forbidden: ['wake', 'goth', 'piano'], followup: 'Most dramatic 2000s song to sing in the car?' },
+      { type: 'Song + Artist', title: 'Promiscuous', artist: 'Nelly Furtado', year: '2006', genre: 'Pop & R&B', forbidden: ['Nelly', 'duet', 'Timbaland'], followup: 'Favorite 2000s duet or collaboration?' },
+      { type: 'Artist Spotlight', title: 'Daft Punk', artist: 'French Electronic Duo', year: '2001–2010', genre: 'Hip-Hop & Dance', forbidden: ['helmets', 'robots', 'French'], followup: 'Ever been to a live electronic show or festival?' },
+      { type: 'Song + Artist', title: 'Seven Nation Army', artist: 'The White Stripes', year: '2003', genre: 'Rock & Alt', forbidden: ['guitar', 'stadium', 'red'], followup: 'Most recognizable guitar riff ever?' },
+      { type: 'Song + Artist', title: 'Yeah!', artist: 'Usher ft. Lil Jon & Ludacris', year: '2004', genre: 'Hip-Hop & Dance', forbidden: ['club', 'Usher', 'laser'], followup: 'What song instantly takes you back to 2004?' },
+      { type: 'Song + Artist', title: 'Complicated', artist: 'Avril Lavigne', year: '2002', genre: 'Rock & Alt', forbidden: ['tie', 'mall', 'Avril'], followup: 'First CD or MP3 you ever bought or downloaded?' }
+    ];
+
+    let deck = [...allCards];
+    let currentFilter = 'All';
+    let idx = 0;
+    let score = 0;
+    let fillers = 0;
+    let hardMode = true;
+    let timerId = null;
+
+    function setFilter(genre) {
+      currentFilter = genre;
+      deck = genre === 'All' ? [...allCards] : allCards.filter(c => c.genre === genre);
+      idx = 0;
+      ['All', 'Pop & R&B', 'Rock & Alt', 'Hip-Hop & Dance'].forEach(g => {
+        const btn = document.getElementById('f-' + g);
+        btn.className = g === genre
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slatewarm-900 text-parchment-50 transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-slatewarm-800 hover:bg-parchment-300 transition';
+      });
+      renderCard();
+    }
+
+    function renderCard() {
+      const c = deck[idx];
+      document.getElementById('card-counter').textContent = `Card ${idx + 1} / ${deck.length}`;
+      document.getElementById('card-year').textContent = c.year;
+      document.getElementById('card-genre').textContent = c.genre;
+      document.getElementById('card-type').textContent = c.type;
+      document.getElementById('card-title').textContent = c.title;
+      document.getElementById('card-artist').textContent = c.artist;
+      document.getElementById('card-followup').textContent = c.followup;
+      document.getElementById('card-forbidden').innerHTML = c.forbidden.map(w => `
+        <span class="px-3 py-1 rounded-xl bg-white border border-autumn-400/50 text-sm font-bold text-autumn-700">${w}</span>
+      `).join('');
+      document.getElementById('forbidden-box').classList.toggle('hidden', !hardMode);
+    }
+
+    function nextCard() { idx = (idx + 1) % deck.length; renderCard(); }
+    function prevCard() { idx = (idx - 1 + deck.length) % deck.length; renderCard(); }
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      renderCard();
+    }
+
+    function markGuessed() {
+      score += 1;
+      document.getElementById('score-val').textContent = score;
+      stopTimer();
+      nextCard();
+    }
+
+    function addFiller() {
+      fillers += 1;
+      document.getElementById('filler-val').textContent = fillers;
+    }
+    function resetFiller() {
+      fillers = 0;
+      document.getElementById('filler-val').textContent = 0;
+    }
+
+    function toggleHardMode() {
+      hardMode = !hardMode;
+      const btn = document.getElementById('mode-btn');
+      btn.textContent = hardMode ? '🔥 Forbidden Words: ON' : '😌 Forbidden Words: OFF';
+      renderCard();
+    }
+
+    function startTimer(seconds) {
+      stopTimer();
+      let remaining = seconds;
+      const el = document.getElementById('timer-display');
+      el.classList.remove('timer-urgent');
+      const draw = () => {
+        el.textContent = '00:' + String(remaining).padStart(2, '0');
+        if (remaining <= 5 && remaining > 0) el.classList.add('timer-urgent');
+        if (remaining === 0) {
+          el.classList.remove('timer-urgent');
+          el.textContent = 'TIME!';
+          stopTimer();
+        }
+      };
+      draw();
+      timerId = setInterval(() => {
+        remaining -= 1;
+        draw();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    renderCard();
+  </script>
+</body>
+</html>
