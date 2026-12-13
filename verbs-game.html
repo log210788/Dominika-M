@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fbf9f5" />
   <title>Dominika M. — Verb &amp; Grammar Sprint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +21,10 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            parchment: { 50: '#fbf9f5', 100: '#f6f1e7', 200: '#ede3d1', 300: '#dfd0b5' },
-            autumn: { 50: '#fdf6f0', 100: '#f7e9db', 400: '#d38c57', 500: '#be6f38', 600: '#a3582b', 700: '#854524' },
-            sage: { 50: '#f4f7f5', 100: '#e4ece7', 500: '#5b826f', 600: '#476858', 700: '#3a5448' },
-            slatewarm: { 700: '#3d4441', 800: '#2b312e', 900: '#1e2321' }
+            parchment: { 50: '#fbf9f5', 100: '#f5efe4', 200: '#eae0ce', 300: '#dccbb0' },
+            autumn: { 50: '#fdf6f0', 100: '#fae8d8', 400: '#d38c57', 500: '#be6f38', 600: '#a3582b', 700: '#854524' },
+            sage: { 50: '#f3f7f4', 100: '#e2ede6', 500: '#5b826f', 600: '#476858', 700: '#355043' },
+            slatewarm: { 600: '#555e5a', 700: '#3d4441', 800: '#2b312e', 900: '#1a1f1d' }
           }
         }
       }
@@ -31,677 +32,321 @@
   </script>
   <style>
     html, body {
-      background-color: #fbf9f5;
-      color: #1e2321;
+      background: radial-gradient(circle at 15% 0%, #f5efe4 0%, #fbf9f5 55%, #f4f7f4 100%);
+      color: #1a1f1d;
       -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
     }
-    .card-shadow {
-      box-shadow: 0 10px 30px -8px rgba(30, 35, 33, 0.08), 0 2px 6px rgba(30, 35, 33, 0.03);
+
+    .card-elevated {
+      box-shadow:
+        0 18px 40px -15px rgba(26, 31, 29, 0.10),
+        0 2px 8px -2px rgba(26, 31, 29, 0.04);
     }
-    .opt-btn {
+
+    /* Tactile 3D push-button feel */
+    .tactile-btn {
       touch-action: manipulation;
-      transition: transform 0.1s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      border-bottom-width: 4px;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
-    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-in { animation: fadeSlideUp 0.22s ease-out forwards; }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .animate-shake { animation: shakeSoft 0.28s ease-in-out; }
   </style>
 </head>
-<body class="font-sans min-h-screen flex flex-col">
+<body class="font-sans min-h-screen flex flex-col selection:bg-sage-100">
 
-  <!-- Sticky Compact Mobile Header -->
-  <header class="sticky top-0 z-30 bg-parchment-50/95 backdrop-blur-md border-b border-parchment-200 px-4 py-3">
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-30 bg-parchment-50/85 backdrop-blur-lg border-b border-parchment-200/80 px-4 pt-3 pb-2.5">
     <div class="max-w-md mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <a href="./index.html" title="Back to Sanctuary" class="w-9 h-9 rounded-xl bg-slatewarm-900 text-parchment-50 flex items-center justify-center font-serif text-lg font-bold shadow-sm shrink-0">
+        <a href="./index.html" title="Back to Sanctuary" class="w-9 h-9 rounded-xl bg-slatewarm-900 text-parchment-50 flex items-center justify-center font-serif text-lg font-bold shadow-sm hover:bg-slatewarm-800 transition shrink-0">
           D
         </a>
         <div>
-          <h1 class="font-serif text-lg font-bold leading-tight text-slatewarm-900">
+          <h1 class="font-serif text-[19px] font-bold leading-none text-slatewarm-900 tracking-tight">
             Verb &amp; Grammar Sprint
           </h1>
-          <p class="text-[11px] text-slatewarm-700 leading-tight">5-min mobile practice &bull; Instant feedback</p>
+          <p class="text-[11px] text-slatewarm-600 mt-0.5 font-medium">5-min mobile practice</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="sound-toggle" onclick="toggleSound()" title="Toggle sound" class="w-8 h-8 rounded-lg bg-parchment-100 border border-parchment-200 flex items-center justify-center text-slatewarm-700 hover:bg-parchment-200 transition">
+        <!-- Quick Rules Cheat Sheet -->
+        <button onclick="openRules()" title="Quick Grammar Rules" class="w-8 h-8 rounded-xl bg-white border border-parchment-200 flex items-center justify-center text-slatewarm-700 hover:bg-parchment-100 transition shadow-sm">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+        </button>
+        <!-- Sound Toggle -->
+        <button id="sound-toggle" onclick="toggleSound()" title="Toggle sound" class="w-8 h-8 rounded-xl bg-white border border-parchment-200 flex items-center justify-center text-slatewarm-700 hover:bg-parchment-100 transition shadow-sm">
           <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
-        <div class="bg-sage-100 border border-sage-500/30 rounded-lg px-2.5 py-1 flex items-center gap-1.5">
-          <i data-lucide="flame" class="w-3.5 h-3.5 text-autumn-600"></i>
-          <span id="streak-val" class="font-mono font-bold text-sm text-sage-700">0</span>
+        <!-- Streak Pill -->
+        <div id="streak-pill" class="h-8 bg-white border border-parchment-200 rounded-xl px-2.5 flex items-center gap-1 shadow-sm">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-autumn-500"></i>
+          <span id="streak-val" class="font-mono font-bold text-xs text-slatewarm-900">0</span>
         </div>
-        <div class="bg-parchment-200/80 border border-parchment-300 rounded-lg px-2.5 py-1 text-center">
-          <span id="mastered-val" class="font-mono font-bold text-xs text-slatewarm-900">0/72</span>
+        <!-- Mastered Pill -->
+        <div class="h-8 bg-sage-100/90 border border-sage-500/25 rounded-xl px-2.5 flex items-center">
+          <span id="mastered-val" class="font-mono font-bold text-xs text-sage-700">0/72</span>
         </div>
       </div>
     </div>
 
-    <!-- Horizontal Scrollable Topic Filter -->
+    <!-- Scrollable Category Pills -->
     <div id="category-bar" class="max-w-md mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
       <!-- Populated by JS -->
     </div>
   </header>
 
-  <!-- Main Game Container -->
-  <main class="flex-1 w-full max-w-md mx-auto px-4 py-4 flex flex-col justify-between">
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-md mx-auto px-4 pt-3.5 pb-6 flex flex-col justify-between">
 
-    <!-- Active Question View -->
+    <!-- Quiz View -->
     <section id="quiz-view" class="flex flex-col gap-3.5">
-      <!-- Progress Bar -->
+
+      <!-- Segmented 10-Step Progress Bar -->
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-slatewarm-700 mb-1.5">
+        <div class="flex items-center justify-between text-[11px] font-bold text-slatewarm-600 mb-1.5 px-0.5">
           <span id="round-counter">Question 1 of 10</span>
-          <span id="round-score" class="font-mono text-sage-700">0 correct</span>
+          <span id="round-score" class="font-mono text-sage-700">0/10</span>
         </div>
-        <div class="w-full h-2 bg-parchment-200 rounded-full overflow-hidden">
-          <div id="progress-fill" class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width: 10%;"></div>
+        <div id="segmented-progress" class="grid grid-cols-10 gap-1.5">
+          <!-- 10 segments populated by JS -->
         </div>
       </div>
 
       <!-- Prompt Card -->
-      <div id="prompt-card" class="bg-white border border-parchment-200 rounded-2xl p-5 card-shadow animate-in">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span id="cat-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wide bg-parchment-100 text-slatewarm-700 border border-parchment-200">
-            <i data-lucide="book-open" class="w-3 h-3 text-autumn-600"></i>
+      <div id="prompt-card" class="relative bg-white border border-parchment-200/90 rounded-3xl p-5 sm:p-6 card-elevated animate-pop overflow-hidden">
+        <!-- Subtle top accent strip -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sage-600 via-autumn-400 to-sage-500 opacity-80"></div>
+
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <span id="cat-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-parchment-100 text-slatewarm-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-autumn-500"></span>
             <span id="cat-badge-text">Category</span>
           </span>
-          <span id="mistake-tag" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-autumn-100 text-autumn-700">
-            <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Retry
-          </span>
+
+          <div class="flex items-center gap-1.5">
+            <span id="mistake-tag" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-autumn-100 text-autumn-700">
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Retry
+            </span>
+            <button onclick="speakCurrent()" title="Listen to sentence" class="w-8 h-8 rounded-full bg-parchment-100 hover:bg-parchment-200 text-slatewarm-700 flex items-center justify-center transition active:scale-95">
+              <i data-lucide="volume-1" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
-        <p id="prompt-text" class="text-lg sm:text-xl font-semibold leading-relaxed text-slatewarm-900">
+        <p id="prompt-text" class="text-[19px] sm:text-[21px] font-semibold leading-[1.55] text-slatewarm-900">
           Loading...
         </p>
       </div>
 
-      <!-- Tap Options -->
+      <!-- Tactile Answer Options -->
       <div id="options-list" class="flex flex-col gap-2.5">
         <!-- Populated by JS -->
       </div>
 
-      <!-- Instant Feedback Panel -->
-      <div id="feedback-box" class="hidden rounded-2xl p-4 border animate-in">
-        <div class="flex items-start gap-2.5">
-          <div id="feedback-icon-wrap" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-            <i id="feedback-icon" data-lucide="check" class="w-3.5 h-3.5"></i>
+      <!-- Instant Feedback Banner -->
+      <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 animate-pop">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon-wrap" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <i id="feedback-icon" data-lucide="check" class="w-4 h-4"></i>
           </div>
-          <div class="flex-1">
-            <p id="feedback-title" class="font-bold text-sm"></p>
-            <p id="feedback-rule" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
+          <div class="flex-1 min-w-0">
+            <p id="feedback-title" class="font-extrabold text-sm tracking-tight"></p>
+            <p id="feedback-rule" class="text-xs sm:text-[13px] mt-1 leading-relaxed text-slatewarm-800"></p>
           </div>
         </div>
-        <button id="next-btn" onclick="nextQuestion()" class="mt-3.5 w-full py-3.5 rounded-xl bg-slatewarm-900 text-parchment-50 font-bold text-sm hover:bg-slatewarm-800 active:scale-[0.985] transition flex items-center justify-center gap-2">
-          <span id="next-btn-text">Next Question</span>
+        <button id="next-btn" onclick="nextQuestion()" class="tactile-btn mt-3.5 w-full py-3.5 rounded-xl bg-slatewarm-900 border-slatewarm-700 text-parchment-50 font-bold text-sm hover:bg-slatewarm-800 flex items-center justify-center gap-2">
+          <span id="next-btn-text">Continue</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </div>
     </section>
 
     <!-- Round Complete View -->
-    <section id="summary-view" class="hidden bg-white border border-parchment-200 rounded-2xl p-6 card-shadow text-center my-auto animate-in">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mb-3">
-        <i data-lucide="trophy" class="w-7 h-7"></i>
+    <section id="summary-view" class="hidden bg-white border border-parchment-200 rounded-3xl p-6 card-elevated text-center my-auto animate-pop">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sage-100 to-parchment-100 border border-sage-500/20 text-sage-700 flex items-center justify-center mb-3.5 shadow-sm">
+        <i data-lucide="trophy" class="w-8 h-8"></i>
       </div>
-      <h2 class="font-serif text-2xl font-bold text-slatewarm-900">Round Complete!</h2>
-      <p id="summary-sub" class="text-sm text-slatewarm-700 mt-1">Great 5-minute sprint.</p>
+      <h2 class="font-serif text-3xl font-bold text-slatewarm-900">Round Complete!</h2>
+      <p id="summary-sub" class="text-sm text-slatewarm-600 mt-1.5 leading-relaxed">Great 5-minute sprint.</p>
 
-      <div class="grid grid-cols-2 gap-3 my-5">
-        <div class="bg-sage-50 border border-sage-500/20 rounded-xl p-3">
-          <span class="block text-[11px] font-bold uppercase text-sage-700">Round Score</span>
-          <span id="sum-score" class="font-mono text-2xl font-bold text-sage-700">0/10</span>
+      <div class="grid grid-cols-3 gap-2.5 my-5">
+        <div class="bg-sage-50 border border-sage-500/20 rounded-2xl p-3">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-sage-700">Score</span>
+          <span id="sum-score" class="font-mono text-xl font-bold text-sage-700">0/10</span>
         </div>
-        <div class="bg-autumn-50 border border-autumn-400/30 rounded-xl p-3">
-          <span class="block text-[11px] font-bold uppercase text-autumn-700">To Review</span>
-          <span id="sum-mistakes" class="font-mono text-2xl font-bold text-autumn-700">0</span>
+        <div class="bg-parchment-100 border border-parchment-200 rounded-2xl p-3">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-slatewarm-600">Mastered</span>
+          <span id="sum-mastered" class="font-mono text-xl font-bold text-slatewarm-900">0%</span>
+        </div>
+        <div class="bg-autumn-50 border border-autumn-400/30 rounded-2xl p-3">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-autumn-700">Review</span>
+          <span id="sum-mistakes" class="font-mono text-xl font-bold text-autumn-700">0</span>
         </div>
       </div>
 
       <div class="flex flex-col gap-2.5">
-        <button id="retry-mistakes-btn" onclick="startCategory('mistakes')" class="hidden w-full py-3.5 rounded-xl bg-autumn-600 text-white font-bold text-sm hover:bg-autumn-700 transition flex items-center justify-center gap-2">
+        <button id="retry-mistakes-btn" onclick="startCategory('mistakes')" class="tactile-btn hidden w-full py-3.5 rounded-xl bg-autumn-600 border-autumn-700 text-white font-bold text-sm hover:bg-autumn-500 flex items-center justify-center gap-2">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           <span id="retry-mistakes-text">Drill My Mistakes</span>
         </button>
-        <button onclick="startNewRound()" class="w-full py-3.5 rounded-xl bg-slatewarm-900 text-parchment-50 font-bold text-sm hover:bg-slatewarm-800 transition flex items-center justify-center gap-2">
+        <button onclick="startNewRound()" class="tactile-btn w-full py-3.5 rounded-xl bg-slatewarm-900 border-slatewarm-700 text-parchment-50 font-bold text-sm hover:bg-slatewarm-800 flex items-center justify-center gap-2">
           <i data-lucide="play" class="w-4 h-4"></i>
           <span>Play Another 10 Questions</span>
         </button>
-        <button onclick="resetProgress()" class="w-full py-2.5 rounded-xl text-xs font-semibold text-slatewarm-700 hover:bg-parchment-100 transition">
+        <button onclick="resetProgress()" class="w-full py-2.5 rounded-xl text-xs font-semibold text-slatewarm-600 hover:bg-parchment-100 transition mt-1">
           Reset Saved Progress
         </button>
       </div>
     </section>
 
-    <footer class="mt-6 pb-2 text-center text-[11px] text-slatewarm-700/80">
+    <footer class="mt-5 text-center text-[11px] text-slatewarm-600/80 font-medium">
       Dominika M. &bull; Peaceful English Sanctuary
     </footer>
   </main>
 
+  <!-- Quick Grammar Cheat-Sheet Modal -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-slatewarm-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeRules()">
+    <div class="w-full max-w-md bg-parchment-50 rounded-t-3xl sm:rounded-3xl border border-parchment-200 p-5 max-h-[82vh] overflow-y-auto card-elevated animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="book-marked" class="w-5 h-5 text-autumn-600"></i>
+          <h3 class="font-serif text-xl font-bold text-slatewarm-900">Quick Grammar Cheat Sheet</h3>
+        </div>
+        <button onclick="closeRules()" class="w-8 h-8 rounded-full bg-parchment-200/80 flex items-center justify-center text-slatewarm-700 hover:bg-parchment-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slatewarm-800">
+        <div class="bg-white p-3.5 rounded-2xl border border-parchment-200">
+          <p class="font-bold text-sage-700 mb-1">1. Past Simple vs. Past Continuous</p>
+          <p><strong>Finished action:</strong> <em>I didn't call a doctor.</em><br><strong>Background in progress:</strong> <em>I was moving my desk when they offered to help.</em></p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-parchment-200">
+          <p class="font-bold text-sage-700 mb-1">2. Present Perfect vs. Past Simple</p>
+          <p><strong>Connected to now:</strong> <em>I haven't bought gifts yet.</em><br><strong>Finished past time:</strong> <em>We signed the deal two weeks ago.</em></p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-parchment-200">
+          <p class="font-bold text-sage-700 mb-1">3. No "will" after when / until / as soon as</p>
+          <p><em>Until we <strong>have</strong> our next lesson</em> (not <s>will have</s>).<br><em>When she <strong>goes</strong> back on Monday</em> (not <s>will go</s>).</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-parchment-200">
+          <p class="font-bold text-sage-700 mb-1">4. Verb Patterns (-ing vs. to)</p>
+          <p><strong>+ -ing:</strong> <em>problems walking, spend time making, avoid sending, enjoy chatting</em><br><strong>+ to:</strong> <em>offer to help, prefer to make, manage to protect</em></p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-parchment-200">
+          <p class="font-bold text-sage-700 mb-1">5. High-Frequency Fixes</p>
+          <p><em>focus <strong>on</strong></em> &bull; <em>depend <strong>on</strong></em> &bull; <em><strong>at</strong> work</em> &bull; <em>watch <strong>a</strong> movie</em> &bull; <em><strong>leave</strong> it up to you</em> &bull; <em><strong>gaps in</strong> my grammar</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const QUESTIONS = [
       // 1. PAST SIMPLE VS PAST CONTINUOUS (12)
-      {
-        id: 'ps1', cat: 'Past Tenses',
-        q: 'It was just a quick fever, so I ___ a doctor.',
-        opts: ["didn't call", "wasn't calling", "haven't called"],
-        ans: 0,
-        rule: 'Use Past Simple ("didn\'t call") for a finished decision/action in the past, not Past Continuous.'
-      },
-      {
-        id: 'ps2', cat: 'Past Tenses',
-        q: 'While I ___ my stuff to the new office, two colleagues offered to help.',
-        opts: ['was moving', 'moved', 'am moving'],
-        ans: 0,
-        rule: 'Use Past Continuous ("was moving") for the background action in progress when another event happened.'
-      },
-      {
-        id: 'ps3', cat: 'Past Tenses',
-        q: 'Mercedes ___ the championship this year, so everyone celebrated.',
-        opts: ['won', 'was winning', 'win'],
-        ans: 0,
-        rule: 'Use Past Simple ("won") for a completed result.'
-      },
-      {
-        id: 'ps4', cat: 'Past Tenses',
-        q: 'They ___ to the meeting yesterday because their flight was delayed.',
-        opts: ["didn't come", "won't came", "weren't coming"],
-        ans: 0,
-        rule: 'Negative Past Simple always uses "didn\'t" + base verb ("didn\'t come").'
-      },
-      {
-        id: 'ps5', cat: 'Past Tenses',
-        q: 'I was already in a big office, so they ___ find a smaller one for me.',
-        opts: ['had to', 'have to', 'were having to'],
-        ans: 0,
-        rule: 'Use "had to" for a past obligation.'
-      },
-      {
-        id: 'ps6', cat: 'Past Tenses',
-        q: 'I ___ a coffee in the kitchen when I met the guys from procurement.',
-        opts: ['was making', 'made', 'make'],
-        ans: 0,
-        rule: '"Was making" sets the scene; "met" is the shorter interrupting action.'
-      },
-      {
-        id: 'ps7', cat: 'Past Tenses',
-        q: 'She ___ at home for two weeks last month because she was sick.',
-        opts: ['stayed', 'was staying', 'has stayed'],
-        ans: 0,
-        rule: '"Last month" is a finished time period, so use Past Simple ("stayed").'
-      },
-      {
-        id: 'ps8', cat: 'Past Tenses',
-        q: 'When the CRO ___ the proposal, he liked our diplomatic tone.',
-        opts: ['read', 'was reading', 'reads'],
-        ans: 0,
-        rule: 'One completed action followed by another: "When he read..., he liked...".'
-      },
-      {
-        id: 'ps9', cat: 'Past Tenses',
-        q: 'At 9 PM last night, I ___ a list of Christmas gifts.',
-        opts: ['was making', 'made', 'make'],
-        ans: 0,
-        rule: 'An action in progress at a specific moment in the past ("At 9 PM") takes Past Continuous.'
-      },
-      {
-        id: 'ps10', cat: 'Past Tenses',
-        q: 'We ___ the November invoicing on time before the deadline.',
-        opts: ['closed', 'were closing', 'close'],
-        ans: 0,
-        rule: 'Completed achievement in the past → Past Simple ("closed").'
-      },
-      {
-        id: 'ps11', cat: 'Past Tenses',
-        q: 'I ___ about this grammar rule earlier today while doing my exercises.',
-        opts: ['was thinking', 'am thinking', 'think'],
-        ans: 0,
-        rule: 'Past Continuous ("was thinking") describes a thought process going on earlier today.'
-      },
-      {
-        id: 'ps12', cat: 'Past Tenses',
-        q: 'The candidate ___ his previous manager for every missed deadline.',
-        opts: ['blamed', 'was blaming', 'has blame'],
-        ans: 0,
-        rule: 'Use Past Simple ("blamed") to describe a finished behavior during an interview.'
-      },
+      { id: 'ps1', cat: 'Past Tenses', q: 'It was just a quick fever, so I ___ a doctor.', opts: ["didn't call", "wasn't calling", "haven't called"], ans: 0, rule: 'Use Past Simple ("didn\'t call") for a finished decision/action in the past, not Past Continuous.' },
+      { id: 'ps2', cat: 'Past Tenses', q: 'While I ___ my stuff to the new office, two colleagues offered to help.', opts: ['was moving', 'moved', 'am moving'], ans: 0, rule: 'Use Past Continuous ("was moving") for the background action in progress when another event happened.' },
+      { id: 'ps3', cat: 'Past Tenses', q: 'Mercedes ___ the championship this year, so everyone celebrated.', opts: ['won', 'was winning', 'win'], ans: 0, rule: 'Use Past Simple ("won") for a completed result.' },
+      { id: 'ps4', cat: 'Past Tenses', q: 'They ___ to the meeting yesterday because their flight was delayed.', opts: ["didn't come", "won't came", "weren't coming"], ans: 0, rule: 'Negative Past Simple always uses "didn\'t" + base verb ("didn\'t come").' },
+      { id: 'ps5', cat: 'Past Tenses', q: 'I was already in a big office, so they ___ find a smaller one for me.', opts: ['had to', 'have to', 'were having to'], ans: 0, rule: 'Use "had to" for a past obligation.' },
+      { id: 'ps6', cat: 'Past Tenses', q: 'I ___ a coffee in the kitchen when I met the guys from procurement.', opts: ['was making', 'made', 'make'], ans: 0, rule: '"Was making" sets the scene; "met" is the shorter interrupting action.' },
+      { id: 'ps7', cat: 'Past Tenses', q: 'She ___ at home for two weeks last month because she was sick.', opts: ['stayed', 'was staying', 'has stayed'], ans: 0, rule: '"Last month" is a finished time period, so use Past Simple ("stayed").' },
+      { id: 'ps8', cat: 'Past Tenses', q: 'When the CRO ___ the proposal, he liked our diplomatic tone.', opts: ['read', 'was reading', 'reads'], ans: 0, rule: 'One completed action followed by another: "When he read..., he liked...".' },
+      { id: 'ps9', cat: 'Past Tenses', q: 'At 9 PM last night, I ___ a list of Christmas gifts.', opts: ['was making', 'made', 'make'], ans: 0, rule: 'An action in progress at a specific moment in the past ("At 9 PM") takes Past Continuous.' },
+      { id: 'ps10', cat: 'Past Tenses', q: 'We ___ the November invoicing on time before the deadline.', opts: ['closed', 'were closing', 'close'], ans: 0, rule: 'Completed achievement in the past → Past Simple ("closed").' },
+      { id: 'ps11', cat: 'Past Tenses', q: 'I ___ about this grammar rule earlier today while doing my exercises.', opts: ['was thinking', 'am thinking', 'think'], ans: 0, rule: 'Past Continuous ("was thinking") describes a thought process going on earlier today.' },
+      { id: 'ps12', cat: 'Past Tenses', q: 'The candidate ___ his previous manager for every missed deadline.', opts: ['blamed', 'was blaming', 'has blame'], ans: 0, rule: 'Use Past Simple ("blamed") to describe a finished behavior during an interview.' },
 
       // 2. PRESENT PERFECT VS PAST SIMPLE (12)
-      {
-        id: 'pp1', cat: 'Present Perfect',
-        q: 'For now, I ___ any Christmas presents for my parents.',
-        opts: ["haven't bought", "didn't buy", "don't buy"],
-        ans: 0,
-        rule: '"For now / yet" connects the past to the present moment → Present Perfect ("haven\'t bought").'
-      },
-      {
-        id: 'pp2', cat: 'Present Perfect',
-        q: 'It ___ really hard to concentrate this week with so much going on.',
-        opts: ['has been', 'is being', 'was being'],
-        ans: 0,
-        rule: 'Use "has been" (not "is being") for an ongoing state up to now.'
-      },
-      {
-        id: 'pp3', cat: 'Present Perfect',
-        q: 'We ___ the $8M contract two weeks ago.',
-        opts: ['signed', 'have signed', 'were signing'],
-        ans: 0,
-        rule: 'Specific finished time ("two weeks ago") always requires Past Simple ("signed").'
-      },
-      {
-        id: 'pp4', cat: 'Present Perfect',
-        q: 'I ___ in this company for two years, and now it\'s time for a change.',
-        opts: ['have worked', 'am working', 'worked'],
-        ans: 0,
-        rule: 'Action that started in the past and continues until now → Present Perfect ("have worked").'
-      },
-      {
-        id: 'pp5', cat: 'Present Perfect',
-        q: '___ you ever ___ to Spain or Portugal?',
-        opts: ['Have / been', 'Did / went', 'Are / been'],
-        ans: 0,
-        rule: 'Life experience up to now uses "Have you ever been...?".'
-      },
-      {
-        id: 'pp6', cat: 'Present Perfect',
-        q: 'She ___ much better since Monday morning.',
-        opts: ['has felt', 'felt', 'is feeling'],
-        ans: 0,
-        rule: '"Since Monday" triggers Present Perfect ("has felt").'
-      },
-      {
-        id: 'pp7', cat: 'Present Perfect',
-        q: 'I ___ a lot of progress with my speaking over the last few months.',
-        opts: ['have made', 'made', 'am making'],
-        ans: 0,
-        rule: '"Over the last few months" includes the present → Present Perfect ("have made").'
-      },
-      {
-        id: 'pp8', cat: 'Present Perfect',
-        q: 'They ___ already ___ me a smaller office next to the kitchen.',
-        opts: ['have / given', 'did / gave', 'are / giving'],
-        ans: 0,
-        rule: '"Already" with a present result uses Present Perfect ("have already given").'
-      },
-      {
-        id: 'pp9', cat: 'Present Perfect',
-        q: 'How long ___ you ___ your knee pain?',
-        opts: ['have / had', 'did / had', 'are / having'],
-        ans: 0,
-        rule: '"How long" for a current condition uses Present Perfect ("have you had").'
-      },
-      {
-        id: 'pp10', cat: 'Present Perfect',
-        q: 'We haven\'t ___ the final delivery schedule yet.',
-        opts: ['agreed on', 'agreeing on', 'agree on'],
-        ans: 0,
-        rule: 'Present Perfect uses "haven\'t" + past participle ("agreed on").'
-      },
-      {
-        id: 'pp11', cat: 'Present Perfect',
-        q: 'Last Friday, I ___ two hours moving into my new office.',
-        opts: ['spent', 'have spent', 'was spend'],
-        ans: 0,
-        rule: '"Last Friday" is finished, so use Past Simple ("spent").'
-      },
-      {
-        id: 'pp12', cat: 'Present Perfect',
-        q: 'I ___ this grammar mistake several times before.',
-        opts: ['have noticed', 'noticed', 'notice'],
-        ans: 0,
-        rule: 'Repeated experience up to now → Present Perfect ("have noticed").'
-      },
+      { id: 'pp1', cat: 'Present Perfect', q: 'For now, I ___ any Christmas presents for my parents.', opts: ["haven't bought", "didn't buy", "don't buy"], ans: 0, rule: '"For now / yet" connects the past to the present moment → Present Perfect ("haven\'t bought").' },
+      { id: 'pp2', cat: 'Present Perfect', q: 'It ___ really hard to concentrate this week with so much going on.', opts: ['has been', 'is being', 'was being'], ans: 0, rule: 'Use "has been" (not "is being") for an ongoing state up to now.' },
+      { id: 'pp3', cat: 'Present Perfect', q: 'We ___ the $8M contract two weeks ago.', opts: ['signed', 'have signed', 'were signing'], ans: 0, rule: 'Specific finished time ("two weeks ago") always requires Past Simple ("signed").' },
+      { id: 'pp4', cat: 'Present Perfect', q: 'I ___ in this company for two years, and now it\'s time for a change.', opts: ['have worked', 'am working', 'worked'], ans: 0, rule: 'Action that started in the past and continues until now → Present Perfect ("have worked").' },
+      { id: 'pp5', cat: 'Present Perfect', q: '___ you ever ___ to Spain or Portugal?', opts: ['Have / been', 'Did / went', 'Are / been'], ans: 0, rule: 'Life experience up to now uses "Have you ever been...?".' },
+      { id: 'pp6', cat: 'Present Perfect', q: 'She ___ much better since Monday morning.', opts: ['has felt', 'felt', 'is feeling'], ans: 0, rule: '"Since Monday" triggers Present Perfect ("has felt").' },
+      { id: 'pp7', cat: 'Present Perfect', q: 'I ___ a lot of progress with my speaking over the last few months.', opts: ['have made', 'made', 'am making'], ans: 0, rule: '"Over the last few months" includes the present → Present Perfect ("have made").' },
+      { id: 'pp8', cat: 'Present Perfect', q: 'They ___ already ___ me a smaller office next to the kitchen.', opts: ['have / given', 'did / gave', 'are / giving'], ans: 0, rule: '"Already" with a present result uses Present Perfect ("have already given").' },
+      { id: 'pp9', cat: 'Present Perfect', q: 'How long ___ you ___ your knee pain?', opts: ['have / had', 'did / had', 'are / having'], ans: 0, rule: '"How long" for a current condition uses Present Perfect ("have you had").' },
+      { id: 'pp10', cat: 'Present Perfect', q: 'We haven\'t ___ the final delivery schedule yet.', opts: ['agreed on', 'agreeing on', 'agree on'], ans: 0, rule: 'Present Perfect uses "haven\'t" + past participle ("agreed on").' },
+      { id: 'pp11', cat: 'Present Perfect', q: 'Last Friday, I ___ two hours moving into my new office.', opts: ['spent', 'have spent', 'was spend'], ans: 0, rule: '"Last Friday" is finished, so use Past Simple ("spent").' },
+      { id: 'pp12', cat: 'Present Perfect', q: 'I ___ this grammar mistake several times before.', opts: ['have noticed', 'noticed', 'notice'], ans: 0, rule: 'Repeated experience up to now → Present Perfect ("have noticed").' },
 
       // 3. FUTURE & TIME CLAUSES (12)
-      {
-        id: 'ft1', cat: 'Future & Clauses',
-        q: 'I\'ll practice these verbs until we ___ our next lesson.',
-        opts: ['have', 'will have', 'are having'],
-        ans: 0,
-        rule: 'Never use "will" after time words like "until", "when", "before", or "as soon as". Use Present Simple.'
-      },
-      {
-        id: 'ft2', cat: 'Future & Clauses',
-        q: 'Never break spaghetti when you ___ it in the pot.',
-        opts: ['put', 'are putting', 'will put'],
-        ans: 0,
-        rule: 'General rules and instructions always use Present Simple ("when you put"), not Continuous.'
-      },
-      {
-        id: 'ft3', cat: 'Future & Clauses',
-        q: 'Tomorrow I ___ to the Christmas market to buy a gift.',
-        opts: ["'m going", 'go', 'will going'],
-        ans: 0,
-        rule: 'Use "I\'m going" for a fixed personal plan/intention.'
-      },
-      {
-        id: 'ft4', cat: 'Future & Clauses',
-        q: 'As soon as we ___ to SAP, our workflow will be faster.',
-        opts: ['migrate', 'will migrate', 'migrated'],
-        ans: 0,
-        rule: 'After "as soon as", use Present Simple ("migrate") to refer to the future.'
-      },
-      {
-        id: 'ft5', cat: 'Future & Clauses',
-        q: 'When she ___ back to school on Monday, I\'ll finally have quiet time.',
-        opts: ['goes', 'will go', 'is go'],
-        ans: 0,
-        rule: 'After "when" (future meaning), use Present Simple ("goes").'
-      },
-      {
-        id: 'ft6', cat: 'Future & Clauses',
-        q: 'If you ___ me the link today, I\'ll try it tonight.',
-        opts: ['send', 'will send', 'sent'],
-        ans: 0,
-        rule: 'First conditional: "If" + Present Simple ("send"), then "will" + base verb.'
-      },
-      {
-        id: 'ft7', cat: 'Future & Clauses',
-        q: 'I think next year ___ very different for our team.',
-        opts: ['will be', 'can be the', 'is being'],
-        ans: 0,
-        rule: 'Predictions after "I think" naturally use "will be".'
-      },
-      {
-        id: 'ft8', cat: 'Future & Clauses',
-        q: 'Before the factory ___ for Christmas, we must align all orders.',
-        opts: ['shuts down', 'will shut down', 'shutting down'],
-        ans: 0,
-        rule: 'After "before" (future meaning), use Present Simple ("shuts down").'
-      },
-      {
-        id: 'ft9', cat: 'Future & Clauses',
-        q: 'Although the project is huge, I\'m sure we ___ it on time.',
-        opts: ['will deliver', 'delivering', 'would delivered'],
-        ans: 0,
-        rule: 'Confidence about a future result → "will deliver".'
-      },
-      {
-        id: 'ft10', cat: 'Future & Clauses',
-        q: 'I\'ll call the doctor tomorrow if my knee still ___.',
-        opts: ['hurts', 'will hurt', 'is hurt'],
-        ans: 0,
-        rule: 'In the "if" clause of a real future condition, use Present Simple ("hurts").'
-      },
-      {
-        id: 'ft11', cat: 'Future & Clauses',
-        q: 'Once you ___ the rules, the exercises feel much easier.',
-        opts: ['understand', 'will understand', 'understood'],
-        ans: 0,
-        rule: 'Time clause with "once" uses Present Simple ("understand").'
-      },
-      {
-        id: 'ft12', cat: 'Future & Clauses',
-        q: 'We\'re meeting the client next Tuesday ___ the 2027 forecast.',
-        opts: ['to review', 'for review', 'reviewing'],
-        ans: 0,
-        rule: 'Use "to + verb" ("to review") to express purpose, not "for + verb".'
-      },
+      { id: 'ft1', cat: 'Future & Clauses', q: 'I\'ll practice these verbs until we ___ our next lesson.', opts: ['have', 'will have', 'are having'], ans: 0, rule: 'Never use "will" after time words like "until", "when", "before", or "as soon as". Use Present Simple.' },
+      { id: 'ft2', cat: 'Future & Clauses', q: 'Never break spaghetti when you ___ it in the pot.', opts: ['put', 'are putting', 'will put'], ans: 0, rule: 'General rules and instructions always use Present Simple ("when you put"), not Continuous.' },
+      { id: 'ft3', cat: 'Future & Clauses', q: 'Tomorrow I ___ to the Christmas market to buy a gift.', opts: ["'m going", 'go', 'will going'], ans: 0, rule: 'Use "I\'m going" for a fixed personal plan/intention.' },
+      { id: 'ft4', cat: 'Future & Clauses', q: 'As soon as we ___ to SAP, our workflow will be faster.', opts: ['migrate', 'will migrate', 'migrated'], ans: 0, rule: 'After "as soon as", use Present Simple ("migrate") to refer to the future.' },
+      { id: 'ft5', cat: 'Future & Clauses', q: 'When she ___ back to school on Monday, I\'ll finally have quiet time.', opts: ['goes', 'will go', 'is go'], ans: 0, rule: 'After "when" (future meaning), use Present Simple ("goes").' },
+      { id: 'ft6', cat: 'Future & Clauses', q: 'If you ___ me the link today, I\'ll try it tonight.', opts: ['send', 'will send', 'sent'], ans: 0, rule: 'First conditional: "If" + Present Simple ("send"), then "will" + base verb.' },
+      { id: 'ft7', cat: 'Future & Clauses', q: 'I think next year ___ very different for our team.', opts: ['will be', 'can be the', 'is being'], ans: 0, rule: 'Predictions after "I think" naturally use "will be".' },
+      { id: 'ft8', cat: 'Future & Clauses', q: 'Before the factory ___ for Christmas, we must align all orders.', opts: ['shuts down', 'will shut down', 'shutting down'], ans: 0, rule: 'After "before" (future meaning), use Present Simple ("shuts down").' },
+      { id: 'ft9', cat: 'Future & Clauses', q: 'Although the project is huge, I\'m sure we ___ it on time.', opts: ['will deliver', 'delivering', 'would delivered'], ans: 0, rule: 'Confidence about a future result → "will deliver".' },
+      { id: 'ft10', cat: 'Future & Clauses', q: 'I\'ll call the doctor tomorrow if my knee still ___.', opts: ['hurts', 'will hurt', 'is hurt'], ans: 0, rule: 'In the "if" clause of a real future condition, use Present Simple ("hurts").' },
+      { id: 'ft11', cat: 'Future & Clauses', q: 'Once you ___ the rules, the exercises feel much easier.', opts: ['understand', 'will understand', 'understood'], ans: 0, rule: 'Time clause with "once" uses Present Simple ("understand").' },
+      { id: 'ft12', cat: 'Future & Clauses', q: 'We\'re meeting the client next Tuesday ___ the 2027 forecast.', opts: ['to review', 'for review', 'reviewing'], ans: 0, rule: 'Use "to + verb" ("to review") to express purpose, not "for + verb".' },
 
       // 4. VERB PATTERNS: -ING VS TO (12)
-      {
-        id: 'vp1', cat: 'Verb Patterns',
-        q: 'Because of my knee, I really have problems ___.',
-        opts: ['walking', 'to walk', 'walk'],
-        ans: 0,
-        rule: 'Always say "have problems / difficulty + -ing" ("problems walking").'
-      },
-      {
-        id: 'vp2', cat: 'Verb Patterns',
-        q: 'I spent three evenings ___ a list for Christmas.',
-        opts: ['making', 'to make', 'make'],
-        ans: 0,
-        rule: 'Pattern: "spend time + -ing" ("spent three evenings making").'
-      },
-      {
-        id: 'vp3', cat: 'Verb Patterns',
-        q: 'Two colleagues from procurement offered ___ me move my desk.',
-        opts: ['to help', 'helping', 'help'],
-        ans: 0,
-        rule: 'Pattern: "offer + to + base verb" ("offered to help").'
-      },
-      {
-        id: 'vp4', cat: 'Verb Patterns',
-        q: 'I\'d prefer ___ notes in a physical book.',
-        opts: ['to make', 'make', 'made'],
-        ans: 0,
-        rule: '"Would prefer" is followed by "to + verb" ("prefer to make").'
-      },
-      {
-        id: 'vp5', cat: 'Verb Patterns',
-        q: 'We need to avoid ___ blunt emails to key clients.',
-        opts: ['sending', 'to send', 'send'],
-        ans: 0,
-        rule: '"Avoid" is always followed by "-ing" ("avoid sending").'
-      },
-      {
-        id: 'vp6', cat: 'Verb Patterns',
-        q: 'Did you manage ___ 15 minutes for planning today?',
-        opts: ['to protect', 'protecting', 'protect'],
-        ans: 0,
-        rule: '"Manage" is followed by "to + verb" ("manage to protect").'
-      },
-      {
-        id: 'vp7', cat: 'Verb Patterns',
-        q: 'I enjoy ___ with colleagues around the kitchen.',
-        opts: ['chatting', 'to chat', 'chat'],
-        ans: 0,
-        rule: '"Enjoy" is always followed by "-ing" ("enjoy chatting").'
-      },
-      {
-        id: 'vp8', cat: 'Verb Patterns',
-        q: 'She suggested ___ the delivery until January.',
-        opts: ['delaying', 'to delay', 'delay'],
-        ans: 0,
-        rule: '"Suggest" is followed by "-ing" ("suggested delaying"), never "to delay".'
-      },
-      {
-        id: 'vp9', cat: 'Verb Patterns',
-        q: 'He promised ___ accountable for the Q1 targets.',
-        opts: ['to be', 'being', 'be'],
-        ans: 0,
-        rule: '"Promise" is followed by "to + verb" ("promised to be").'
-      },
-      {
-        id: 'vp10', cat: 'Verb Patterns',
-        q: 'I\'m looking forward to ___ my new office.',
-        opts: ['decorating', 'decorate', 'decorated'],
-        ans: 0,
-        rule: 'In "look forward to", "to" is a preposition, so it takes "-ing" ("decorating").'
-      },
-      {
-        id: 'vp11', cat: 'Verb Patterns',
-        q: 'Don\'t forget ___ the invoice before Friday.',
-        opts: ['to send', 'sending', 'send'],
-        ans: 0,
-        rule: '"Don\'t forget to do something" = remember a future task.'
-      },
-      {
-        id: 'vp12', cat: 'Verb Patterns',
-        q: 'She\'s great at ___ calm under pressure.',
-        opts: ['staying', 'to stay', 'stay'],
-        ans: 0,
-        rule: 'After prepositions ("at", "in", "about", "for"), always use "-ing" ("at staying").'
-      },
+      { id: 'vp1', cat: 'Verb Patterns', q: 'Because of my knee, I really have problems ___.', opts: ['walking', 'to walk', 'walk'], ans: 0, rule: 'Always say "have problems / difficulty + -ing" ("problems walking").' },
+      { id: 'vp2', cat: 'Verb Patterns', q: 'I spent three evenings ___ a list for Christmas.', opts: ['making', 'to make', 'make'], ans: 0, rule: 'Pattern: "spend time + -ing" ("spent three evenings making").' },
+      { id: 'vp3', cat: 'Verb Patterns', q: 'Two colleagues from procurement offered ___ me move my desk.', opts: ['to help', 'helping', 'help'], ans: 0, rule: 'Pattern: "offer + to + base verb" ("offered to help").' },
+      { id: 'vp4', cat: 'Verb Patterns', q: 'I\'d prefer ___ notes in a physical book.', opts: ['to make', 'make', 'made'], ans: 0, rule: '"Would prefer" is followed by "to + verb" ("prefer to make").' },
+      { id: 'vp5', cat: 'Verb Patterns', q: 'We need to avoid ___ blunt emails to key clients.', opts: ['sending', 'to send', 'send'], ans: 0, rule: '"Avoid" is always followed by "-ing" ("avoid sending").' },
+      { id: 'vp6', cat: 'Verb Patterns', q: 'Did you manage ___ 15 minutes for planning today?', opts: ['to protect', 'protecting', 'protect'], ans: 0, rule: '"Manage" is followed by "to + verb" ("manage to protect").' },
+      { id: 'vp7', cat: 'Verb Patterns', q: 'I enjoy ___ with colleagues around the kitchen.', opts: ['chatting', 'to chat', 'chat'], ans: 0, rule: '"Enjoy" is always followed by "-ing" ("enjoy chatting").' },
+      { id: 'vp8', cat: 'Verb Patterns', q: 'She suggested ___ the delivery until January.', opts: ['delaying', 'to delay', 'delay'], ans: 0, rule: '"Suggest" is followed by "-ing" ("suggested delaying"), never "to delay".' },
+      { id: 'vp9', cat: 'Verb Patterns', q: 'He promised ___ accountable for the Q1 targets.', opts: ['to be', 'being', 'be'], ans: 0, rule: '"Promise" is followed by "to + verb" ("promised to be").' },
+      { id: 'vp10', cat: 'Verb Patterns', q: 'I\'m looking forward to ___ my new office.', opts: ['decorating', 'decorate', 'decorated'], ans: 0, rule: 'In "look forward to", "to" is a preposition, so it takes "-ing" ("decorating").' },
+      { id: 'vp11', cat: 'Verb Patterns', q: 'Don\'t forget ___ the invoice before Friday.', opts: ['to send', 'sending', 'send'], ans: 0, rule: '"Don\'t forget to do something" = remember a future task.' },
+      { id: 'vp12', cat: 'Verb Patterns', q: 'She\'s great at ___ calm under pressure.', opts: ['staying', 'to stay', 'stay'], ans: 0, rule: 'After prepositions ("at", "in", "about", "for"), always use "-ing" ("at staying").' },
 
       // 5. EXECUTIVE & WORK VERBS (12)
-      {
-        id: 'ev1', cat: 'Work Verbs',
-        q: 'Let\'s ___ the client on the January delivery date before shutdown.',
-        opts: ['align with', 'combine with', 'tie with'],
-        ans: 0,
-        rule: '"Align with" = get into clear agreement and coordination with someone.'
-      },
-      {
-        id: 'ev2', cat: 'Work Verbs',
-        q: 'It takes discipline to ___ a new daily routine.',
-        opts: ['implement', 'invent', 'perform'],
-        ans: 0,
-        rule: '"Implement" = put a plan, system, or advice into practical action.'
-      },
-      {
-        id: 'ev3', cat: 'Work Verbs',
-        q: 'I try to ___ how our senior director handles tough meetings.',
-        opts: ['emulate', 'copycat', 'imitate'],
-        ans: 0,
-        rule: '"Emulate" (C1–C2) = model yourself after someone\'s admirable qualities.'
-      },
-      {
-        id: 'ev4', cat: 'Work Verbs',
-        q: 'I\'m going to ___ the choice of exercises to you.',
-        opts: ['leave', 'let', 'light'],
-        ans: 0,
-        rule: 'Fixed phrase: "leave it up to you" (not "let it up to you").'
-      },
-      {
-        id: 'ev5', cat: 'Work Verbs',
-        q: 'We need to ___ all open invoices before the end of December.',
-        opts: ['wrap up', 'close down', 'roll out'],
-        ans: 0,
-        rule: '"Wrap up" = finish and complete remaining tasks cleanly.'
-      },
-      {
-        id: 'ev6', cat: 'Work Verbs',
-        q: 'Good leaders ___ mistakes instead of blaming their team.',
-        opts: ['own up to', 'run away', 'push off'],
-        ans: 0,
-        rule: '"Own up to" (or "take ownership of") = admit responsibility.'
-      },
-      {
-        id: 'ev7', cat: 'Work Verbs',
-        q: 'If the discount hurts our margin, we should politely ___.',
-        opts: ['push back', 'push over', 'hit back'],
-        ans: 0,
-        rule: '"Push back" = politely disagree or resist an unrealistic request.'
-      },
-      {
-        id: 'ev8', cat: 'Work Verbs',
-        q: 'Once we hire a back-office person, I can ___ routine admin.',
-        opts: ['delegate', 'deliver', 'designate'],
-        ans: 0,
-        rule: '"Delegate" = assign tasks/responsibility to someone else on the team.'
-      },
-      {
-        id: 'ev9', cat: 'Work Verbs',
-        q: 'Let\'s ___ with HR on Monday about the second-round interviews.',
-        opts: ['follow up', 'follow on', 'catch over'],
-        ans: 0,
-        rule: '"Follow up (with someone)" = check back on an earlier action or email.'
-      },
-      {
-        id: 'ev10', cat: 'Work Verbs',
-        q: 'SAP will help us ___ our reporting process next year.',
-        opts: ['streamline', 'straighten', 'shortline'],
-        ans: 0,
-        rule: '"Streamline" = make a process simpler, faster, and more efficient.'
-      },
-      {
-        id: 'ev11', cat: 'Work Verbs',
-        q: 'I\'ll ___ this issue directly with the supplier tomorrow.',
-        opts: ['address', 'speak', 'tell'],
-        ans: 0,
-        rule: '"Address an issue" = deal with or discuss a problem professionally.'
-      },
-      {
-        id: 'ev12', cat: 'Work Verbs',
-        q: 'We need someone hungry enough to ___ fast in a new role.',
-        opts: ['hit the ground running', 'step on the floor', 'run the table'],
-        ans: 0,
-        rule: '"Hit the ground running" = start a new job/project energetically and effectively.'
-      },
+      { id: 'ev1', cat: 'Work Verbs', q: 'Let\'s ___ the client on the January delivery date before shutdown.', opts: ['align with', 'combine with', 'tie with'], ans: 0, rule: '"Align with" = get into clear agreement and coordination with someone.' },
+      { id: 'ev2', cat: 'Work Verbs', q: 'It takes discipline to ___ a new daily routine.', opts: ['implement', 'invent', 'perform'], ans: 0, rule: '"Implement" = put a plan, system, or advice into practical action.' },
+      { id: 'ev3', cat: 'Work Verbs', q: 'I try to ___ how our senior director handles tough meetings.', opts: ['emulate', 'copycat', 'imitate'], ans: 0, rule: '"Emulate" (C1–C2) = model yourself after someone\'s admirable qualities.' },
+      { id: 'ev4', cat: 'Work Verbs', q: 'I\'m going to ___ the choice of exercises to you.', opts: ['leave', 'let', 'light'], ans: 0, rule: 'Fixed phrase: "leave it up to you" (not "let it up to you").' },
+      { id: 'ev5', cat: 'Work Verbs', q: 'We need to ___ all open invoices before the end of December.', opts: ['wrap up', 'close down', 'roll out'], ans: 0, rule: '"Wrap up" = finish and complete remaining tasks cleanly.' },
+      { id: 'ev6', cat: 'Work Verbs', q: 'Good leaders ___ mistakes instead of blaming their team.', opts: ['own up to', 'run away', 'push off'], ans: 0, rule: '"Own up to" (or "take ownership of") = admit responsibility.' },
+      { id: 'ev7', cat: 'Work Verbs', q: 'If the discount hurts our margin, we should politely ___.', opts: ['push back', 'push over', 'hit back'], ans: 0, rule: '"Push back" = politely disagree or resist an unrealistic request.' },
+      { id: 'ev8', cat: 'Work Verbs', q: 'Once we hire a back-office person, I can ___ routine admin.', opts: ['delegate', 'deliver', 'designate'], ans: 0, rule: '"Delegate" = assign tasks/responsibility to someone else on the team.' },
+      { id: 'ev9', cat: 'Work Verbs', q: 'Let\'s ___ with HR on Monday about the second-round interviews.', opts: ['follow up', 'follow on', 'catch over'], ans: 0, rule: '"Follow up (with someone)" = check back on an earlier action or email.' },
+      { id: 'ev10', cat: 'Work Verbs', q: 'SAP will help us ___ our reporting process next year.', opts: ['streamline', 'straighten', 'shortline'], ans: 0, rule: '"Streamline" = make a process simpler, faster, and more efficient.' },
+      { id: 'ev11', cat: 'Work Verbs', q: 'I\'ll ___ this issue directly with the supplier tomorrow.', opts: ['address', 'speak', 'tell'], ans: 0, rule: '"Address an issue" = deal with or discuss a problem professionally.' },
+      { id: 'ev12', cat: 'Work Verbs', q: 'We need someone hungry enough to ___ fast in a new role.', opts: ['hit the ground running', 'step on the floor', 'run the table'], ans: 0, rule: '"Hit the ground running" = start a new job/project energetically and effectively.' },
 
       // 6. ARTICLES & PREPOSITIONS (12)
-      {
-        id: 'ap1', cat: 'Articles & Prep',
-        q: 'Right now, I\'m focusing ___ what\'s ahead of me next year.',
-        opts: ['on', 'for', 'at'],
-        ans: 0,
-        rule: 'Always "focus ON" something (never "focus for").'
-      },
-      {
-        id: 'ap2', cat: 'Articles & Prep',
-        q: 'I speak English ___ every day without any problem.',
-        opts: ['at work', 'in a work', 'at the work'],
-        ans: 0,
-        rule: 'Fixed phrase: "at work" (no article).'
-      },
-      {
-        id: 'ap3', cat: 'Articles & Prep',
-        q: 'My new office is in a ___ location right next to the kitchen.',
-        opts: ['strategic', 'strategy', 'strategically'],
-        ans: 0,
-        rule: 'Use the adjective "strategic" before the noun "location".'
-      },
-      {
-        id: 'ap4', cat: 'Articles & Prep',
-        q: 'I noticed a few ___ my grammar when I do written exercises.',
-        opts: ['gaps in', 'holes in the', 'breaks of'],
-        ans: 0,
-        rule: 'Natural collocation: "gaps in my grammar" (no "the" before "grammar").'
-      },
-      {
-        id: 'ap5', cat: 'Articles & Prep',
-        q: 'I really like working with my mentor — we\'re ___.',
-        opts: ['on the same wavelength', 'in a same wave', 'on same wave'],
-        ans: 0,
-        rule: 'Idiom: "on the same wavelength" (meaning you think alike).'
-      },
-      {
-        id: 'ap6', cat: 'Articles & Prep',
-        q: 'Maybe this weekend we\'ll just stay home and ___.',
-        opts: ['watch a movie', 'watch movie', 'look movie'],
-        ans: 0,
-        rule: 'Singular countable noun "movie" needs "a" ("watch a movie").'
-      },
-      {
-        id: 'ap7', cat: 'Articles & Prep',
-        q: 'We\'re visiting family over ___ this year.',
-        opts: ['Christmas', 'the Christmas', 'a Christmas'],
-        ans: 0,
-        rule: 'Holidays like "Christmas" or "Easter" don\'t take "the" when speaking generally.'
-      },
-      {
-        id: 'ap8', cat: 'Articles & Prep',
-        q: 'I\'m keeping my ___ for a smooth SAP transition.',
-        opts: ['fingers crossed', 'finger crossed', 'fingers cross'],
-        ans: 0,
-        rule: 'Always plural: "keeping my fingers crossed".'
-      },
-      {
-        id: 'ap9', cat: 'Articles & Prep',
-        q: 'It\'s important to set clear ___ between work and home.',
-        opts: ['boundaries', 'borders', 'limits of'],
-        ans: 0,
-        rule: 'Use "boundaries" for work/personal limits; "borders" is for countries.'
-      },
-      {
-        id: 'ap10', cat: 'Articles & Prep',
-        q: '___, I\'ll try to do 5 minutes of flashcards on my phone.',
-        opts: ['In the meantime', 'In meantime', 'On the meantime'],
-        ans: 0,
-        rule: 'Fixed expression: "In the meantime" (= between now and then).'
-      },
-      {
-        id: 'ap11', cat: 'Articles & Prep',
-        q: 'I\'m not sure yet — it depends ___ how busy Monday is.',
-        opts: ['on', 'of', 'from'],
-        ans: 0,
-        rule: 'Always "depend ON" (never "depend of" or "from").'
-      },
-      {
-        id: 'ap12', cat: 'Articles & Prep',
-        q: 'Can you recommend ___ good grammar book I can write in?',
-        opts: ['a', 'the', 'some'],
-        ans: 0,
-        rule: 'First mention of a singular countable item ("a good grammar book") takes "a".'
-      }
+      { id: 'ap1', cat: 'Articles & Prep', q: 'Right now, I\'m focusing ___ what\'s ahead of me next year.', opts: ['on', 'for', 'at'], ans: 0, rule: 'Always "focus ON" something (never "focus for").' },
+      { id: 'ap2', cat: 'Articles & Prep', q: 'I speak English ___ every day without any problem.', opts: ['at work', 'in a work', 'at the work'], ans: 0, rule: 'Fixed phrase: "at work" (no article).' },
+      { id: 'ap3', cat: 'Articles & Prep', q: 'My new office is in a ___ location right next to the kitchen.', opts: ['strategic', 'strategy', 'strategically'], ans: 0, rule: 'Use the adjective "strategic" before the noun "location".' },
+      { id: 'ap4', cat: 'Articles & Prep', q: 'I noticed a few ___ my grammar when I do written exercises.', opts: ['gaps in', 'holes in the', 'breaks of'], ans: 0, rule: 'Natural collocation: "gaps in my grammar" (no "the" before "grammar").' },
+      { id: 'ap5', cat: 'Articles & Prep', q: 'I really like working with my mentor — we\'re ___.', opts: ['on the same wavelength', 'in a same wave', 'on same wave'], ans: 0, rule: 'Idiom: "on the same wavelength" (meaning you think alike).' },
+      { id: 'ap6', cat: 'Articles & Prep', q: 'Maybe this weekend we\'ll just stay home and ___.', opts: ['watch a movie', 'watch movie', 'look movie'], ans: 0, rule: 'Singular countable noun "movie" needs "a" ("watch a movie").' },
+      { id: 'ap7', cat: 'Articles & Prep', q: 'We\'re visiting family over ___ this year.', opts: ['Christmas', 'the Christmas', 'a Christmas'], ans: 0, rule: 'Holidays like "Christmas" or "Easter" don\'t take "the" when speaking generally.' },
+      { id: 'ap8', cat: 'Articles & Prep', q: 'I\'m keeping my ___ for a smooth SAP transition.', opts: ['fingers crossed', 'finger crossed', 'fingers cross'], ans: 0, rule: 'Always plural: "keeping my fingers crossed".' },
+      { id: 'ap9', cat: 'Articles & Prep', q: 'It\'s important to set clear ___ between work and home.', opts: ['boundaries', 'borders', 'limits of'], ans: 0, rule: 'Use "boundaries" for work/personal limits; "borders" is for countries.' },
+      { id: 'ap10', cat: 'Articles & Prep', q: '___, I\'ll try to do 5 minutes of flashcards on my phone.', opts: ['In the meantime', 'In meantime', 'On the meantime'], ans: 0, rule: 'Fixed expression: "In the meantime" (= between now and then).' },
+      { id: 'ap11', cat: 'Articles & Prep', q: 'I\'m not sure yet — it depends ___ how busy Monday is.', opts: ['on', 'of', 'from'], ans: 0, rule: 'Always "depend ON" (never "depend of" or "from").' },
+      { id: 'ap12', cat: 'Articles & Prep', q: 'Can you recommend ___ good grammar book I can write in?', opts: ['a', 'the', 'some'], ans: 0, rule: 'First mention of a singular countable item ("a good grammar book") takes "a".' }
     ];
 
     const CATEGORIES = [
@@ -716,15 +361,11 @@
     ];
 
     const STORAGE_KEY = 'dominika_verbs_sprint_v1';
-    let state = {
-      mastered: [],
-      mistakes: [],
-      streak: 0,
-      muted: false
-    };
+    let state = { mastered: [], mistakes: [], streak: 0, muted: false };
 
     let activeCat = 'all';
     let roundQueue = [];
+    let roundResults = []; // 'ok' | 'err' | null
     let currentIdx = 0;
     let roundCorrect = 0;
     let answered = false;
@@ -749,14 +390,28 @@
           osc.stop(now + 0.19);
         } else {
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(175, now + 0.12);
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(165, now + 0.12);
           gain.gain.setValueAtTime(0.07, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           osc.start(now);
           osc.stop(now + 0.17);
         }
       } catch (e) {}
+    }
+
+    function speakCurrent() {
+      if (!('speechSynthesis' in window)) return;
+      const item = roundQueue[currentIdx];
+      if (!item) return;
+      window.speechSynthesis.cancel();
+      const text = answered
+        ? item.q.replace('___', item.opts[item.ans])
+        : item.q.replace('___', 'blank');
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
     }
 
     function toggleSound() {
@@ -773,6 +428,14 @@
       }
     }
 
+    function openRules() {
+      document.getElementById('rules-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeRules() {
+      document.getElementById('rules-modal').classList.add('hidden');
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -787,9 +450,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function shuffle(arr) {
@@ -816,15 +477,32 @@
         const isActive = activeCat === c.id;
         const label = c.id === 'mistakes' ? `Mistakes (${state.mistakes.length})` : c.label;
         btn.textContent = label;
-        btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+        btn.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${
           isActive
             ? 'bg-slatewarm-900 text-parchment-50 shadow-sm'
             : c.id === 'mistakes'
               ? 'bg-autumn-100 text-autumn-700 border border-autumn-400/40'
-              : 'bg-parchment-200/80 text-slatewarm-700 hover:bg-parchment-300'
+              : 'bg-parchment-200/75 text-slatewarm-700 hover:bg-parchment-300'
         }`;
         btn.onclick = () => startCategory(c.id);
         bar.appendChild(btn);
+      });
+    }
+
+    function renderSegmentedProgress() {
+      const wrap = document.getElementById('segmented-progress');
+      wrap.innerHTML = '';
+      wrap.style.gridTemplateColumns = `repeat(${roundQueue.length}, minmax(0, 1fr))`;
+      roundQueue.forEach((_, idx) => {
+        const seg = document.createElement('div');
+        const res = roundResults[idx];
+        let cls = 'h-2 rounded-full transition-all duration-300 ';
+        if (res === 'ok') cls += 'bg-sage-600';
+        else if (res === 'err') cls += 'bg-autumn-500';
+        else if (idx === currentIdx) cls += 'bg-slatewarm-900/40';
+        else cls += 'bg-parchment-200';
+        seg.className = cls;
+        wrap.appendChild(seg);
       });
     }
 
@@ -850,6 +528,7 @@
       }
 
       roundQueue = (activeCat === 'mistakes' ? shuffle(pool) : pool).slice(0, 10);
+      roundResults = new Array(roundQueue.length).fill(null);
       currentIdx = 0;
       roundCorrect = 0;
 
@@ -865,24 +544,23 @@
       const total = roundQueue.length;
 
       document.getElementById('round-counter').textContent = `Question ${currentIdx + 1} of ${total}`;
-      document.getElementById('round-score').textContent = `${roundCorrect} correct`;
-      document.getElementById('progress-fill').style.width = `${((currentIdx + 1) / total) * 100}%`;
+      document.getElementById('round-score').textContent = `${roundCorrect}/${total}`;
       document.getElementById('cat-badge-text').textContent = item.cat;
+      renderSegmentedProgress();
 
-      // Retrigger subtle card animation
       const card = document.getElementById('prompt-card');
-      card.classList.remove('animate-in');
+      card.classList.remove('animate-pop');
       void card.offsetWidth;
-      card.classList.add('animate-in');
+      card.classList.add('animate-pop');
 
       const mTag = document.getElementById('mistake-tag');
-      if (state.mistakes.includes(item.id)) {
-        mTag.classList.remove('hidden');
-      } else {
-        mTag.classList.add('hidden');
-      }
+      if (state.mistakes.includes(item.id)) mTag.classList.remove('hidden');
+      else mTag.classList.add('hidden');
 
-      const formattedQ = item.q.replace('___', '<span class="inline-block min-w-[70px] border-b-2 border-autumn-500 text-autumn-600 px-1 text-center font-bold">_____</span>');
+      const formattedQ = item.q.replace(
+        '___',
+        '<span class="inline-block min-w-[74px] border-b-2 border-dashed border-autumn-500 text-autumn-600 px-1.5 text-center font-bold">_____</span>'
+      );
       document.getElementById('prompt-text').innerHTML = formattedQ;
 
       const correctText = item.opts[item.ans];
@@ -894,13 +572,13 @@
       shuffledOpts.forEach((optText, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'opt-btn w-full min-h-[56px] px-4 py-3.5 rounded-xl bg-white border-2 border-parchment-200 text-left font-semibold text-base text-slatewarm-900 hover:border-slatewarm-700 flex items-center justify-between gap-3 card-shadow';
+        btn.className = 'tactile-btn w-full min-h-[58px] px-4 py-3.5 rounded-2xl bg-white border border-parchment-200 border-b-parchment-300 text-left font-semibold text-base text-slatewarm-900 hover:border-slatewarm-600 flex items-center justify-between gap-3 shadow-sm';
         btn.innerHTML = `
           <span class="flex items-center gap-3">
-            <span class="w-6 h-6 rounded-md bg-parchment-100 border border-parchment-200 text-[11px] font-mono font-bold text-slatewarm-700 flex items-center justify-center shrink-0">${letters[idx]}</span>
+            <span class="w-7 h-7 rounded-lg bg-parchment-100 border border-parchment-200 text-xs font-mono font-bold text-slatewarm-700 flex items-center justify-center shrink-0">${letters[idx]}</span>
             <span class="opt-label">${optText}</span>
           </span>
-          <span class="opt-mark text-sm font-bold shrink-0"></span>
+          <span class="opt-mark shrink-0"></span>
         `;
         btn.onclick = () => selectOption(btn, optText, correctText, item);
         list.appendChild(btn);
@@ -908,7 +586,7 @@
 
       document.getElementById('feedback-box').classList.add('hidden');
       document.getElementById('next-btn-text').textContent =
-        currentIdx + 1 === total ? 'See Round Results' : 'Next Question';
+        currentIdx + 1 === total ? 'See Round Results' : 'Continue';
 
       if (window.lucide) lucide.createIcons();
     }
@@ -919,6 +597,8 @@
 
       const isCorrect = chosenText === correctText;
       playTone(isCorrect ? 'ok' : 'err');
+      roundResults[currentIdx] = isCorrect ? 'ok' : 'err';
+      renderSegmentedProgress();
 
       const allBtns = document.querySelectorAll('#options-list button');
       allBtns.forEach(btn => {
@@ -926,21 +606,21 @@
         const text = btn.querySelector('.opt-label').textContent;
         const mark = btn.querySelector('.opt-mark');
         if (text === correctText) {
-          btn.classList.remove('border-parchment-200', 'bg-white');
-          btn.classList.add('border-sage-600', 'bg-sage-50', 'text-sage-700');
+          btn.classList.remove('border-parchment-200', 'border-b-parchment-300', 'bg-white');
+          btn.classList.add('border-sage-600', 'border-b-sage-700', 'bg-sage-50', 'text-sage-700');
           mark.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-sage-600"></i>';
         } else if (btn === clickedBtn && !isCorrect) {
-          btn.classList.remove('border-parchment-200', 'bg-white');
-          btn.classList.add('border-autumn-500', 'bg-autumn-50', 'text-autumn-700');
+          btn.classList.remove('border-parchment-200', 'border-b-parchment-300', 'bg-white');
+          btn.classList.add('border-autumn-500', 'border-b-autumn-700', 'bg-autumn-50', 'text-autumn-700', 'animate-shake');
           mark.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-autumn-600"></i>';
         } else {
-          btn.classList.add('opacity-50');
+          btn.classList.add('opacity-45');
         }
       });
 
       document.getElementById('prompt-text').innerHTML = item.q.replace(
         '___',
-        `<span class="inline-block px-2 py-0.5 rounded-md bg-sage-100 text-sage-700 font-bold">${correctText}</span>`
+        `<span class="inline-block px-2 py-0.5 rounded-lg bg-sage-100 text-sage-700 font-bold border border-sage-500/25">${correctText}</span>`
       );
 
       if (isCorrect) {
@@ -965,25 +645,25 @@
       fb.classList.remove('hidden', 'bg-sage-50', 'border-sage-500/40', 'bg-autumn-50', 'border-autumn-400/50');
       if (isCorrect) {
         fb.classList.add('bg-sage-50', 'border-sage-500/40');
-        iconWrap.className = 'w-6 h-6 rounded-full bg-sage-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+        iconWrap.className = 'w-7 h-7 rounded-full bg-sage-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm';
         icon.setAttribute('data-lucide', 'check');
         title.textContent = 'Spot on!';
-        title.className = 'font-bold text-sm text-sage-700';
+        title.className = 'font-extrabold text-sm text-sage-700 tracking-tight';
       } else {
         fb.classList.add('bg-autumn-50', 'border-autumn-400/50');
-        iconWrap.className = 'w-6 h-6 rounded-full bg-autumn-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+        iconWrap.className = 'w-7 h-7 rounded-full bg-autumn-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm';
         icon.setAttribute('data-lucide', 'lightbulb');
-        title.textContent = `Answer: "${correctText}"`;
-        title.className = 'font-bold text-sm text-autumn-700';
+        title.textContent = `Correct answer: "${correctText}"`;
+        title.className = 'font-extrabold text-sm text-autumn-700 tracking-tight';
       }
       rule.textContent = item.rule;
-      rule.className = 'text-xs sm:text-sm mt-1 leading-relaxed text-slatewarm-800';
-      document.getElementById('round-score').textContent = `${roundCorrect} correct`;
+      document.getElementById('round-score').textContent = `${roundCorrect}/${roundQueue.length}`;
 
       if (window.lucide) lucide.createIcons();
     }
 
     function nextQuestion() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (currentIdx + 1 < roundQueue.length) {
         currentIdx++;
         renderQuestion();
@@ -998,7 +678,9 @@
       document.getElementById('summary-view').classList.remove('hidden');
 
       const total = roundQueue.length;
+      const masteredPct = Math.round((state.mastered.length / QUESTIONS.length) * 100);
       document.getElementById('sum-score').textContent = `${roundCorrect}/${total}`;
+      document.getElementById('sum-mastered').textContent = `${masteredPct}%`;
       document.getElementById('sum-mistakes').textContent = state.mistakes.length;
 
       const sub = document.getElementById('summary-sub');
@@ -1012,10 +694,10 @@
 
       if (roundCorrect >= Math.ceil(total * 0.7) && typeof confetti === 'function') {
         confetti({
-          particleCount: 55,
-          spread: 60,
-          origin: { y: 0.7 },
-          colors: ['#476858', '#be6f38', '#dfd0b5']
+          particleCount: 65,
+          spread: 65,
+          origin: { y: 0.65 },
+          colors: ['#476858', '#be6f38', '#dccbb0']
         });
       }
 
