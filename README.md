@@ -17,6 +17,6 @@
 ---
 
 ## 🎲 Bonus Interactive Speaking Games
-- [**Verb & Grammar Sprint (Mobile 5-Min Practice)**](./verbs-game.html) — 72 instant-feedback questions on tenses, verb patterns, work verbs, and articles
+- [**Verb & Grammar Sprint (Mobile 5-Min Practice)**](./verbs-game.html) — 102 instant-feedback questions incl. **30 "Your Real Slips"** from December lessons, daily goal & streak, 60-Second Blitz, spaced review of mistakes, and a 30-second speaking challenge after every round
 - [**2000–2010 Music Icebreaker**](./Icebreaker_2000_2010_Music.html) — Describe iconic 2000s songs & artists without crutch words
 - [**The 10 PM Singapore Call (Executive Dilemma Deck & Taboo)**](./Lesson_11-26-2026_Game.html) — Timed B2B & escapism speaking challenges
